@@ -25,7 +25,10 @@ import OperatingChapters from '@/components/portfolio/OperatingChapters';
 import PostHeroImpact from '@/components/portfolio/PostHeroImpact';
 import AboutMotionSystem from '@/components/portfolio/AboutMotionSystem';
 import TrafficProofExperience from '@/components/portfolio/TrafficProofExperience';
+import ArchitectureDossierModal from '@/components/portfolio/ArchitectureDossierModal';
+import AmbientHeroFluid from '@/components/portfolio/AmbientHeroFluid';
 import ScrollLottie from '@/components/ScrollLottie';
+import { sound } from '@/lib/sound';
 import { portfolioContent } from '@/lib/portfolio-content';
 
 if (typeof window !== 'undefined') {
@@ -190,6 +193,7 @@ function PortfolioLoader() {
 export default function PortfolioExperienceSOTD() {
   const rootRef = useRef<HTMLElement>(null);
   const [activeHealthStage, setActiveHealthStage] = useState(0);
+  const [architectureModalOpen, setArchitectureModalOpen] = useState(false);
   const {
     contact,
     institutionalProject,
@@ -770,6 +774,7 @@ export default function PortfolioExperienceSOTD() {
 
       <div className="sotd-opening-sequence">
         <section className="sotd-hero" id="top" aria-labelledby="sotd-hero-title" data-sc-act="flow">
+        <AmbientHeroFluid />
         <div className="sotd-hero__registration" aria-hidden="true">
           <i /><i /><i /><i />
         </div>
@@ -860,22 +865,36 @@ export default function PortfolioExperienceSOTD() {
               key={screen.institution}
             >
               <span className="sotd-work-slice__ghost" aria-hidden="true">0{index + 1}</span>
-              <a
-                className="sotd-work-slice__media"
-                href={screen.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open the live ${screen.institution} website`}
-                data-cursor="VIEW LIVE"
-                data-lens
-              >
-                <Image
-                  src={screen.src}
-                  alt={screen.alt}
-                  fill
-                  sizes="(max-width: 980px) 100vw, 64vw"
-                />
-              </a>
+              
+              <div className="sotd-hardware-frame" data-hardware-frame>
+                <div className="sotd-hardware-frame__chrome">
+                  <span className="sotd-hardware-frame__dot sotd-hardware-frame__dot--close" />
+                  <span className="sotd-hardware-frame__dot sotd-hardware-frame__dot--min" />
+                  <span className="sotd-hardware-frame__dot sotd-hardware-frame__dot--max" />
+                  <div className="sotd-hardware-frame__address">
+                    <span className="sotd-hardware-frame__lock">🔒</span>
+                    <span className="sotd-hardware-frame__url">{screen.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
+                  </div>
+                  <span className="sotd-hardware-frame__badge">LIVE PROD</span>
+                </div>
+                <a
+                  className="sotd-work-slice__media"
+                  href={screen.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open the live ${screen.institution} website`}
+                  data-cursor="VIEW LIVE"
+                  data-lens
+                >
+                  <Image
+                    src={screen.src}
+                    alt={screen.alt}
+                    fill
+                    sizes="(max-width: 980px) 100vw, 64vw"
+                  />
+                </a>
+              </div>
+
               <div className="sotd-work-slice__copy">
                 <span>{String(index + 1).padStart(2, '0')} / {String(institutionalScreens.length).padStart(2, '0')} — public platform</span>
                 <h3>{screen.institution}</h3>
@@ -884,6 +903,24 @@ export default function PortfolioExperienceSOTD() {
                   <div><dt>Role</dt><dd>{institutionalProject.role}</dd></div>
                   <div><dt>Stack</dt><dd>{institutionalProject.technologies.join(' · ')}</dd></div>
                 </dl>
+                
+                {index === 0 && (
+                  <button
+                    type="button"
+                    className="sotd-inspect-btn"
+                    onClick={() => {
+                      sound.playHum(440);
+                      setArchitectureModalOpen(true);
+                    }}
+                    aria-label="Inspect AVS College High-Traffic Architecture Pipeline"
+                    data-cursor="INSPECT"
+                  >
+                    <span className="sotd-inspect-btn__pulse" />
+                    <span>[ Inspect System Pipeline &amp; Receipts ]</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </button>
+                )}
+
                 <a href={screen.href} target="_blank" rel="noreferrer" aria-label={`Visit ${screen.institution}`} data-magnetic data-cursor="OPEN">
                   Open the live site <ArrowUpRight aria-hidden="true" />
                 </a>
@@ -900,6 +937,22 @@ export default function PortfolioExperienceSOTD() {
             <span data-receipt-metric><b>30%</b><small>stronger UX</small></span>
           </strong>
           <p data-receipt-copy>One person owning the build, the responsive logic, and the live hand-off. That is the receipt.</p>
+          <div style={{ gridColumn: '2', marginTop: '1.25rem' }}>
+            <button
+              type="button"
+              className="sotd-inspect-btn"
+              onClick={() => {
+                sound.playHum(440);
+                setArchitectureModalOpen(true);
+              }}
+              aria-label="Open System Architecture Dossier"
+              data-cursor="INSPECT"
+            >
+              <span className="sotd-inspect-btn__pulse" />
+              <span>[ Open Architecture Dossier &amp; SQL Query Receipt ]</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </button>
+          </div>
           <i className="sotd-work-receipt__sweep" data-receipt-sweep aria-hidden="true" />
         </footer>
       </section>
@@ -1096,6 +1149,11 @@ export default function PortfolioExperienceSOTD() {
           <a href="#top" data-magnetic data-cursor="TOP">Run it back <ArrowUpRight aria-hidden="true" /></a>
         </footer>
       </section>
+
+      <ArchitectureDossierModal
+        isOpen={architectureModalOpen}
+        onClose={() => setArchitectureModalOpen(false)}
+      />
     </main>
   );
 }

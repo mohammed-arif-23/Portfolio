@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Mail, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Mail, Volume2, VolumeX, X } from 'lucide-react';
 import {
   useCallback,
   useEffect,
@@ -10,6 +10,7 @@ import {
   useState,
   type MouseEvent,
 } from 'react';
+import { sound } from '@/lib/sound';
 import styles from './PortfolioNav.module.css';
 
 const CHAPTERS = [
@@ -30,11 +31,16 @@ export default function PortfolioNav() {
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<ChapterId>('top');
   const [hoveredId, setHoveredId] = useState<ChapterId | null>(null);
+  const [soundEnabled, setSoundEnabled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    return sound.subscribe(setSoundEnabled);
+  }, []);
 
   const activeChapter = useMemo(
     () => CHAPTERS.find((chapter) => chapter.id === activeId) ?? CHAPTERS[0],
@@ -48,6 +54,7 @@ export default function PortfolioNav() {
   const closeMenu = useCallback(() => {
     setOpen(false);
     setHoveredId(null);
+    sound.playClick(650);
   }, []);
 
   useEffect(() => {
@@ -136,6 +143,7 @@ export default function PortfolioNav() {
 
   const navigateTo = useCallback((event: MouseEvent<HTMLAnchorElement>, id: ChapterId) => {
     event.preventDefault();
+    sound.playClick(1050);
     closeMenu();
 
     window.setTimeout(() => {
@@ -145,6 +153,18 @@ export default function PortfolioNav() {
       window.history.replaceState(null, '', `#${id}`);
     }, reduceMotion ? 0 : 70);
   }, [closeMenu, reduceMotion]);
+
+  const toggleMenu = useCallback(() => {
+    setOpen((current) => {
+      const next = !current;
+      sound.playClick(next ? 950 : 650);
+      return next;
+    });
+  }, []);
+
+  const handleToggleSound = useCallback(() => {
+    sound.toggle();
+  }, []);
 
   const curtainEase = [0.16, 1, 0.3, 1] as const;
 
@@ -172,18 +192,32 @@ export default function PortfolioNav() {
           <strong>{activeChapter.label}</strong>
         </div>
 
-        <button
-          className={styles.menuControl}
-          type="button"
-          ref={menuButtonRef}
-          aria-expanded={open}
-          aria-controls="portfolio-menu"
-          aria-label={open ? 'Close portfolio menu' : 'Open portfolio menu'}
-          onClick={() => setOpen((current) => !current)}
-        >
-          <span>{open ? 'Close' : 'Index'}</span>
-          {open ? <X aria-hidden="true" /> : <i className={styles.menuGlyph} aria-hidden="true"><b /><b /><b /></i>}
-        </button>
+        <div className={styles.controlsGroup}>
+          <button
+            className={styles.sfxToggle}
+            type="button"
+            data-active={soundEnabled ? 'true' : 'false'}
+            aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+            title={soundEnabled ? 'SFX: Enabled (Click to mute)' : 'SFX: Muted (Click to enable)'}
+            onClick={handleToggleSound}
+          >
+            {soundEnabled ? <Volume2 size={13} aria-hidden="true" /> : <VolumeX size={13} aria-hidden="true" />}
+            <span>{soundEnabled ? 'SFX: ON' : 'SFX: OFF'}</span>
+          </button>
+
+          <button
+            className={styles.menuControl}
+            type="button"
+            ref={menuButtonRef}
+            aria-expanded={open}
+            aria-controls="portfolio-menu"
+            aria-label={open ? 'Close portfolio menu' : 'Open portfolio menu'}
+            onClick={toggleMenu}
+          >
+            <span>{open ? 'Close' : 'Index'}</span>
+            {open ? <X aria-hidden="true" /> : <i className={styles.menuGlyph} aria-hidden="true"><b /><b /><b /></i>}
+          </button>
+        </div>
       </header>
 
       <AnimatePresence>
@@ -240,9 +274,15 @@ export default function PortfolioNav() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: reduceMotion ? 0 : 0.22 + index * 0.035, duration: reduceMotion ? 0.01 : 0.55, ease: curtainEase }}
                       data-active={activeId === chapter.id ? 'true' : 'false'}
-                      onMouseEnter={() => setHoveredId(chapter.id)}
+                      onMouseEnter={() => {
+                        setHoveredId(chapter.id);
+                        sound.playClick(1350);
+                      }}
                       onMouseLeave={() => setHoveredId(null)}
-                      onFocus={() => setHoveredId(chapter.id)}
+                      onFocus={() => {
+                        setHoveredId(chapter.id);
+                        sound.playClick(1350);
+                      }}
                     >
                       <a
                         href={`#${chapter.id}`}

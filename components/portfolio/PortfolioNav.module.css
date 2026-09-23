@@ -79,17 +79,43 @@
   transition: background 360ms ease, color 360ms ease;
 }
 
-.bar[data-menu-open='true'] .menuControl { background: var(--sotd-accent, #e54832); color: var(--sotd-ink, #0d0d0c); }
-.menuControl::before { content: ''; position: absolute; inset: 0.44rem; border: 1px solid transparent; transition: border-color 360ms ease, transform 520ms cubic-bezier(0.16, 1, 0.3, 1); }
-.menuControl:is(:hover, :focus-visible)::before { border-color: currentColor; transform: scale(0.93); }
-.menuControl svg { width: 1rem; height: 1rem; stroke-width: 1.6; }
+.controlsGroup {
+  display: flex;
+  align-items: stretch;
+}
 
-.menuGlyph { width: 1.4rem; display: grid; gap: 0.22rem; }
-.menuGlyph b { height: 1px; display: block; background: currentColor; transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1); }
-.menuGlyph b:nth-child(2) { width: 58%; justify-self: end; }
-.menuGlyph b:last-child { width: 76%; }
-.menuControl:hover .menuGlyph b:first-child { transform: translateX(0.2rem); }
-.menuControl:hover .menuGlyph b:nth-child(2) { transform: translateX(-0.2rem); }
+.sfxToggle {
+  position: relative;
+  padding: 0 clamp(0.75rem, 1.5vw, 1.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 0;
+  border-inline: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 300ms ease, color 300ms ease;
+}
+
+.sfxToggle:hover {
+  background: rgba(229, 72, 50, 0.08);
+}
+
+.sfxToggle[data-active='true'] {
+  color: var(--sotd-accent, #e54832);
+}
+
+.sfxToggle svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
 
 .overlay {
   position: fixed;
@@ -317,6 +343,7 @@
   }
 
   .bar[data-scrolled='true'] .current,
+  .bar[data-scrolled='true'] .controlsGroup,
   .bar[data-scrolled='true'] .menuControl { display: none; }
 }
 
@@ -344,5 +371,6 @@
   }
 
   .bar[data-scrolled='true'] .current,
+  .bar[data-scrolled='true'] .controlsGroup,
   .bar[data-scrolled='true'] .menuControl { display: none; }
 }
