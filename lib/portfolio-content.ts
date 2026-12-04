@@ -19,6 +19,7 @@ export interface PortfolioContact {
 }
 
 export interface InstitutionalScreen {
+  contribution: string;
   institution: string;
   href: string;
   src: string;
@@ -87,6 +88,7 @@ export const contact = {
 export const institutionalScreens = [
   {
     institution: 'AVS Engineering College',
+    contribution: 'I built a headless CMS in PHP and MySQL and exposed its content through REST APIs for the college website.',
     href: 'https://www.avsenggcollege.ac.in/',
     src: '/images/project-thumb-avsengg.png',
     alt: 'AVS Engineering College website interface',
@@ -95,6 +97,7 @@ export const institutionalScreens = [
   },
   {
     institution: "Sakthi Kailash Women's College",
+    contribution: 'Alongside the public site, I developed a mobile-first PHP lookup that reads semester results from JSON records.',
     href: 'https://www.sakthikailashcollege.org/',
     src: '/images/project-thumb-sswc.png',
     alt: "Sakthi Kailash Women's College website interface",
@@ -103,6 +106,7 @@ export const institutionalScreens = [
   },
   {
     institution: 'AVS College of Arts & Science',
+    contribution: 'I built and maintained the responsive public website for the Omalur campus, including the admissions enquiry experience shown here.',
     href: 'https://www.avscollegeomalur.edu.in/',
     src: '/images/project-thumb-avsomalur.png',
     alt: 'AVS College of Arts and Science website interface',
@@ -189,10 +193,10 @@ export const valliExperience = {
   period: 'Nov 2025 - Present',
   highlights: [
     'Managed and optimized hospital software, hardware, and internal data workflows while supporting medical and administrative teams.',
-    'Streamlined secure data handling and administrative workflows using SQL, MongoDB, and minimal internal interfaces.',
-    'Contributed to the hospital website, healthcare communication assets, event information flows, and patient-facing digital content.',
-    'Worked on SEO, GEO / AI-search visibility, and Google Business Profile readiness across search, maps, and AI-assisted discovery surfaces.',
-    'Used AI-assisted workflows for page hierarchy, healthcare communication copy, campaign iteration, and consistent digital standards.',
+    'Built a task management PWA and performance tracking software for 80+ employees.',
+    'Maintain the public website and Google Business Profile, including search and AI-search visibility.',
+    'Produce posters, digital campaign artwork and AI-generated videos for hospital communications.',
+    'Manage IT infrastructure for hospital and partner events, alongside day-to-day support for medical and administrative teams.',
   ],
   visual: {
     status: 'available',
