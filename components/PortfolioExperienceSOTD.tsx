@@ -319,9 +319,6 @@ export default function PortfolioExperienceSOTD() {
           <li><small>November 2025 · Valli</small><h3>Inside hospital operations</h3><p>As a software technician, I built a task management app and performance tracking software for a team of 80+. My work also spans the hospital website, search visibility and event IT.</p><a href="#health">Explore the hospital work ↗</a></li>
           <li><small>2026 · Hash Prime</small><h3>From landing page to operations</h3><p>I designed the public site and built the Next.js and MongoDB application behind it, including two-factor authentication and admin workflows for verification and support.</p><a href="#hash">Explore the product build ↗</a></li>
         </ol>
-        <div className="edition-career-collage" data-sotd-reveal aria-hidden="true">
-          <Image src="/images/editorial/career-collage.jpg" alt="" fill sizes="94vw" />
-        </div>
       </section>
 
 
