@@ -1,1 +1,1 @@
-export { default } from '@/components/PortfolioExperienceSOTD';
+export { default } from '@/components/city/CityPortfolio';
