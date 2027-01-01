@@ -1,1 +1,5 @@
-export { default } from '@/components/PortfolioExperienceSOTD';
+import PortfolioEditorial from '@/components/PortfolioEditorial';
+
+export default function Home() {
+  return <PortfolioEditorial />;
+}
