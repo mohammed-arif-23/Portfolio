@@ -393,6 +393,7 @@ export default function PortfolioTuccio() {
           y: 0,
           autoAlpha: 1,
           filter: 'blur(0px)',
+          immediateRender: false,
           duration: 0.9,
           ease: 'power3.out',
           scrollTrigger: {
