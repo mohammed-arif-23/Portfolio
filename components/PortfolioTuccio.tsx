@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -322,27 +322,28 @@ function TowerStamp() {
 export default function PortfolioTuccio() {
   const rootRef = useRef<HTMLElement>(null);
   const loaderRef = useRef<HTMLDivElement>(null);
+  const wipeRef = useRef<HTMLDivElement>(null);
   const loaderWordRef = useRef<HTMLSpanElement>(null);
   const loaderCountRef = useRef<HTMLSpanElement>(null);
   const loaderDotRef = useRef<HTMLElement>(null);
   const loaderBarRef = useRef<HTMLSpanElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [formState, setFormState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  const [formMessage, setFormMessage] = useState('');
 
   useEffect(() => {
     const loader = loaderRef.current;
+    const wipe = wipeRef.current;
     const word = loaderWordRef.current;
     const count = loaderCountRef.current;
     const dot = loaderDotRef.current;
     const bar = loaderBarRef.current;
     const root = rootRef.current;
-    if (!loader || !word || !count || !dot || !bar || !root) return undefined;
+    if (!loader || !wipe || !word || !count || !dot || !bar || !root) return undefined;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
       loader.style.display = 'none';
+      wipe.style.display = 'none';
       return undefined;
     }
 
@@ -361,10 +362,12 @@ export default function PortfolioTuccio() {
       onComplete: () => {
         loader.style.display = 'none';
         gsap.set(page, { clearProps: 'visibility,opacity,transform' });
+        ScrollTrigger.refresh();
       },
     });
 
     gsap.set(page, { autoAlpha: 0 });
+    gsap.set(wipe, { autoAlpha: 0, yPercent: 0 });
     gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
     gsap.set(dot, { autoAlpha: 0, y: 8 });
     word.textContent = 'A';
@@ -382,8 +385,11 @@ export default function PortfolioTuccio() {
       .call(() => { word.textContent = 'ARIF'; setProgress(100); })
       .to(dot, { autoAlpha: 1, y: 0, duration: 0.2, ease: 'power2.out' }, '<')
       .to(bar, { scaleX: 1, duration: 0.28 }, '<')
-      .to(loader, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.82, ease: 'expo.inOut' }, '+=0.18')
-      .to(page, { autoAlpha: 1, duration: 0.45 }, '-=0.48');
+      .to(loader, { yPercent: -105, duration: 0.72, ease: 'expo.inOut' }, '+=0.18')
+      .set(wipe, { autoAlpha: 1 })
+      .to(wipe, { yPercent: -105, duration: 0.86, ease: 'expo.inOut' })
+      .to(page, { autoAlpha: 1, duration: 0.48 }, '-=0.42')
+      .set(wipe, { display: 'none' });
 
     return () => { timeline.kill(); };
   }, []);
@@ -410,10 +416,10 @@ export default function PortfolioTuccio() {
         duration: 1,
         stagger: 0.1,
         ease: 'power3.out',
-        delay: 2.05,
+        delay: 3.35,
       });
 
-      gsap.fromTo('.tuccio-architecture', {
+      gsap.fromTo('.tuccio-hero__art', {
         y: 50,
         opacity: 0,
         scale: 0.96,
@@ -423,13 +429,13 @@ export default function PortfolioTuccio() {
         scale: 1,
         duration: 1.25,
         ease: 'power3.out',
-        delay: 2.15,
+        delay: 3.45,
       });
 
-      gsap.fromTo('.tuccio-hero__underline', { scaleX: 0, transformOrigin: 'left center' }, {
+      gsap.fromTo('.tuccio-hero__title-line--highlight', { scaleX: 0, transformOrigin: 'left center' }, {
         scaleX: 1,
         duration: 1.15,
-        delay: 2.8,
+        delay: 4.05,
         ease: 'power3.inOut',
       });
 
@@ -547,51 +553,23 @@ export default function PortfolioTuccio() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formElement = event.currentTarget;
-    const form = new FormData(formElement);
-    const payload = {
-      name: String(form.get('name') || ''),
-      email: String(form.get('email') || ''),
-      message: String(form.get('message') || ''),
-    };
-    setFormState('sending');
-    setFormMessage('');
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || 'The message could not be sent.');
-      setFormState('sent');
-      setFormMessage('Message sent. Thank you for reaching out.');
-      formElement.reset();
-    } catch (error) {
-      setFormState('error');
-      setFormMessage(error instanceof Error ? error.message : 'The message could not be sent. You can email me directly instead.');
-    }
-  };
-
   return (
     <main className="tuccio-root" id="main-content" ref={rootRef}>
       <noscript><style>{'.tuccio-loader{display:none!important}.tuccio-page{visibility:visible!important;opacity:1!important}'}</style></noscript>
 
       <div className="tuccio-loader" ref={loaderRef} role="status" aria-live="polite">
-        <div className="tuccio-loader__top"><span>PORTFOLIO / 2027</span><span>LOADING EXPERIENCE</span></div>
+        <div className="tuccio-loader__top"><span>PORTFOLIO / LOADING</span><span>HOME ↗</span></div>
         <div className="tuccio-loader__center">
-          <LoaderMark />
           <span className="tuccio-loader__word"><span ref={loaderWordRef}>A</span><i className="tuccio-loader__dot" ref={loaderDotRef}>.</i></span>
         </div>
         <div className="tuccio-loader__bottom">
           <div className="tuccio-loader__track"><span ref={loaderBarRef} /></div>
           <span className="tuccio-loader__count" ref={loaderCountRef}>12%</span>
-          <span className="tuccio-loader__note">T MOHAMMED ARIF / SALEM</span>
+          <span className="tuccio-loader__note">T MOHAMMED ARIF</span>
         </div>
       </div>
+
+      <div className="tuccio-name-wipe" ref={wipeRef} aria-hidden="true"><span>Arif<i>.</i></span></div>
 
       <div className="tuccio-page">
         <header className="tuccio-nav">
@@ -611,41 +589,42 @@ export default function PortfolioTuccio() {
 
         <section className="tuccio-hero" id="home" data-nav-section="home" aria-labelledby="tuccio-hero-title">
           <div className="tuccio-hero__topline">
-            <span>///</span>
-            <span>BUILDING / REAL-WORLD / PRODUCTS</span>
+            <span className="tuccio-square" />
+            <span>FULL-STACK DEVELOPER / SALEM, INDIA</span>
           </div>
           <div className="tuccio-hero__grid">
             <div className="tuccio-hero__copy">
               <p className="tuccio-hero__eyebrow">T. MOHAMMED ARIF</p>
               <h1 className="tuccio-hero__title" id="tuccio-hero-title">
-                <span className="tuccio-hero__title-line">I build digital</span>
-                <span className="tuccio-hero__title-line tuccio-hero__title-line--italic"><em>products</em><i>.</i></span>
+                <span className="tuccio-hero__title-line">Building</span>
+                <span className="tuccio-hero__title-line">useful</span>
+                <span className="tuccio-hero__title-line tuccio-hero__title-line--highlight">products.</span>
               </h1>
-              <svg className="tuccio-hero__underline" viewBox="0 0 560 32" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M4 22C126 6 272 4 554 15" />
-              </svg>
-              <p className="tuccio-hero__summary">Full-stack developer · AI · Web</p>
+              <p className="tuccio-hero__summary">I build real-world products, AI experiences and scalable web applications.</p>
               <div className="tuccio-hero__meta">
-                <span>SALEM, INDIA / B.TECH IT (2027)</span>
+                <span>B.TECH INFORMATION TECHNOLOGY / 2027</span>
                 <a href="#work" aria-label="Scroll to selected work">Explore the work <span>↓</span></a>
               </div>
             </div>
-            <div className="tuccio-hero__art"><HeroArchitecture /></div>
+            <div className="tuccio-hero__art">
+              <TowerStamp />
+              <span className="tuccio-hero__art-note">SALEM / INDIA / 2027</span>
+            </div>
           </div>
           <div className="tuccio-hero__bottom"><span>01 / 04</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
         </section>
 
         <section className="tuccio-intro" aria-labelledby="tuccio-intro-title">
-          <div className="tuccio-intro__eyebrow"><span className="tuccio-square" /> A LITTLE ABOUT THE WORK</div>
+          <div className="tuccio-intro__eyebrow"><span className="tuccio-square" /> INTRO / THE WAY I THINK</div>
           <div className="tuccio-intro__grid">
-            <h2 id="tuccio-intro-title">Useful work<br /><em>starts with people.</em></h2>
+            <h2 id="tuccio-intro-title">Everything I build<br />starts from a<br /><em>real problem.</em></h2>
             <div className="tuccio-intro__copy">
-              <p>I like building things that solve a real problem, then staying close enough to make sure they keep working.</p>
-              <p>From college platforms and hospital workflows to AI learning tools, I move between design, engineering and the everyday details of a live product.</p>
-              <a href="#work" className="tuccio-text-link">A selection of things I&apos;ve built <Arrow /></a>
+              <p>I&apos;m a developer who loves turning ideas into useful, people-centred products using modern web, AI and automation.</p>
+              <p>My work moves from the first interface to the API, the data and the operational details that make a product useful after launch.</p>
+              <a href="#work" className="tuccio-text-link">Explore selected work <Arrow /></a>
             </div>
           </div>
-          <div className="tuccio-intro__index"><span>01</span><span>THINK / BUILD / IMPROVE</span><span>02 / 04</span></div>
+          <div className="tuccio-intro__index"><span>01</span><span>PROBLEM / PRODUCT / PROGRESS</span><span>02 / 04</span></div>
         </section>
 
         <section className="tuccio-transition tuccio-transition--work" aria-label="Work chapter transition">
@@ -658,18 +637,32 @@ export default function PortfolioTuccio() {
         <section className="tuccio-work-index" id="work" data-nav-section="work" aria-labelledby="tuccio-work-title">
           <div className="tuccio-work-index__head tuccio-reveal">
             <div>
-              <p className="tuccio-kicker"><span className="tuccio-square" /> SELECTED / PROJECTS</p>
-              <h2 id="tuccio-work-title">Different ideas.<br /><em>Different executions.</em></h2>
+              <p className="tuccio-kicker"><span className="tuccio-square" /> SELECTED WORK / BUILT &amp; SHIPPED</p>
+              <h2 id="tuccio-work-title">Products,<br />experiments &amp;<br /><em>real-world work.</em></h2>
             </div>
             <div className="tuccio-work-index__side">
-              <p>Products, tools and experiments I&apos;ve built, shaped or helped bring into the world.</p>
-              <span>A SELECTION OF RECENT WORK <Arrow /></span>
+              <p>A selection of projects I&apos;ve built across AI, healthcare and everyday software.</p>
+              <div className="tuccio-work-index__stamp"><TowerStamp /></div>
+              <span>SCROLL TO EXPLORE <Arrow /></span>
             </div>
           </div>
-          <div className="tuccio-stamps">
-            {PROJECTS.map((project) => <ProjectStamp key={project.id} project={project} />)}
+          <div className="tuccio-project-list">
+            {PROJECTS.map((project) => (
+              <a className="tuccio-project-row" href={'#' + project.id} key={project.id}>
+                <span className="tuccio-project-row__number">{project.number}</span>
+                <span className="tuccio-project-row__name"><b>{project.title}</b><small>{project.category}</small></span>
+                <span className="tuccio-project-row__status">{project.status}</span>
+                <Arrow diagonal />
+              </a>
+            ))}
           </div>
-          <div className="tuccio-work-index__foot"><span>01 — 03 / FEATURED PROJECTS</span><span>SELECT A STAMP TO TAKE A CLOSER LOOK ↗</span></div>
+          <div className="tuccio-work-index__foot"><span>01 — 03 / FEATURED PROJECTS</span><span>BUILT WITH INTENT / DESIGNED FOR USE</span></div>
+        </section>
+
+        <section className="tuccio-project-chapter tuccio-reveal" aria-label="Tutovyn project chapter">
+          <span className="tuccio-project-chapter__eyebrow">PROJECT / 01</span>
+          <h2>Tutovyn<span>.</span></h2>
+          <span className="tuccio-project-chapter__caption">AI CLASSROOM PLATFORM</span>
         </section>
 
         <section className="tuccio-project tuccio-project--tutovyn" id="tutovyn" aria-labelledby="tutovyn-title">
@@ -824,12 +817,12 @@ export default function PortfolioTuccio() {
         <section className="tuccio-about" id="about" data-nav-section="about" aria-labelledby="tuccio-about-title">
           <div className="tuccio-about__heading">
             <p className="tuccio-kicker"><span className="tuccio-square" /> ABOUT / T. MOHAMMED ARIF</p>
-            <h2 id="tuccio-about-title">Developer.<br />Builder &amp;<br /><em>Learner.</em></h2>
+            <h2 id="tuccio-about-title">Developer,<br />Builder &amp;<br /><em>Learner.</em></h2>
           </div>
           <div className="tuccio-about__copy">
-            <p className="tuccio-about__lead">I enjoy moving between interface design, application logic, data, deployment and the practical details that make a product dependable.</p>
-            <p>I started building with JavaScript and learned by shipping projects, reading official documentation, debugging real issues and taking responsibility for the work after it went live.</p>
-            <p>My strongest work happens where a real-world problem meets thoughtful design and practical engineering.</p>
+            <p className="tuccio-about__lead">I&apos;m T Mohammed Arif, a full-stack developer who loves turning ideas into practical, real-world products with a focus on AI, healthcare and useful software.</p>
+            <p>I learn by building. I work across interface design, application logic, APIs, data and deployment—and I care about what happens after a product goes live.</p>
+            <p>Based in Salem, India. Currently completing my B.Tech in Information Technology at AVS Engineering College.</p>
             <a href="/t-mohammed-arif.pdf" target="_blank" rel="noreferrer" className="tuccio-about__resume">View résumé <Arrow diagonal /></a>
           </div>
           <div className="tuccio-about__facts">
@@ -851,15 +844,14 @@ export default function PortfolioTuccio() {
 
         <section className="tuccio-philosophy" aria-labelledby="tuccio-philosophy-title">
           <div className="tuccio-philosophy__left">
-            <p className="tuccio-kicker"><span className="tuccio-square" /> HOW I APPROACH THE WORK</p>
-            <h2 id="tuccio-philosophy-title">Good design<br />gets noticed.</h2>
-            <p>Clarity earns the first moment of attention. A strong interface helps people understand where they are, what matters and what to do next.</p>
+            <p className="tuccio-kicker"><span className="tuccio-square" /> PHILOSOPHY / THE PROCESS</p>
+            <h2 id="tuccio-philosophy-title">Build.<br />Learn.<br /><em>Iterate.</em></h2>
+            <svg viewBox="0 0 420 110" aria-hidden="true"><path d="M10 72C94 8 250 7 405 48" /></svg>
           </div>
           <div className="tuccio-philosophy__right">
-            <span>THE POINT IS NOT THE EFFECT.</span>
-            <h2>Great systems<br />get <em>used.</em></h2>
-            <p>Motion, architecture and visual polish only matter when they make the product easier to understand, more reliable or more useful.</p>
-            <svg viewBox="0 0 260 110" aria-hidden="true"><path d="M8 82C55 12 150 7 250 26M235 9l15 17-20 12" /></svg>
+            <span>MAKE / TEST / MAKE BETTER</span>
+            <p>I believe great products come from consistent building, real feedback and a willingness to keep iterating.</p>
+            <p>Start with a real problem. Make the smallest useful version. Listen to the people using it. Then improve the system—not just the surface.</p>
           </div>
         </section>
 
@@ -868,6 +860,16 @@ export default function PortfolioTuccio() {
             <p className="tuccio-kicker"><span className="tuccio-square" /> CAPABILITIES / WHAT I BRING</p>
             <h2 id="tuccio-capabilities-title">A few things<br /><em>I work across.</em></h2>
             <p>Not a list of buzzwords. A practical range built by connecting the parts of a real product.</p>
+          </div>
+          <div className="tuccio-tool-grid">
+            <div className="tuccio-tool-tile"><span className="tuccio-tool-icon tuccio-tool-icon--next">N</span><b>Next.js</b></div>
+            <div className="tuccio-tool-tile"><span className="tuccio-tool-icon tuccio-tool-icon--react"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="27" ry="10" /><ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(60 32 32)" /><ellipse cx="32" cy="32" rx="27" ry="10" transform="rotate(120 32 32)" /><circle cx="32" cy="32" r="4" /></svg></span><b>React</b></div>
+            <div className="tuccio-tool-tile"><span className="tuccio-tool-icon tuccio-tool-icon--ts">TS</span><b>TypeScript</b></div>
+            <div className="tuccio-tool-tile"><span className="tuccio-tool-icon tuccio-tool-icon--node"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 55 18v28L32 59 9 46V18z" /><text x="32" y="37" textAnchor="middle">JS</text></svg></span><b>Node.js</b></div>
+            <div className="tuccio-tool-tile"><span className="tuccio-tool-icon tuccio-tool-icon--python"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M31 7c-12 0-15 5-15 14v8h24v4H13C6 33 5 39 5 47s4 10 12 10h9v-9c0-8 5-12 13-12h8c8 0 12-5 12-13V21C59 12 54 7 44 7z" /><circle cx="24" cy="16" r="2.5" /><circle cx="41" cy="48" r="2.5" /></svg></span><b>Python</b></div>
+            <div className="tuccio-tool-tile"><span className="tuccio-tool-icon tuccio-tool-icon--sql"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="14" rx="20" ry="8" /><path d="M12 14v34c0 5 9 9 20 9s20-4 20-9V14M12 30c0 5 9 9 20 9s20-4 20-9M12 43c0 5 9 9 20 9s20-4 20-9" /></svg></span><b>SQL</b></div>
+            <div className="tuccio-tool-tile"><span className="tuccio-tool-icon tuccio-tool-icon--mongo"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5C21 20 17 29 20 42c2 8 8 13 12 17 4-4 10-9 12-17C47 29 43 20 32 5Z" /><path d="M32 20v36" /></svg></span><b>MongoDB</b></div>
+            <div className="tuccio-tool-tile"><span className="tuccio-tool-icon tuccio-tool-icon--vercel"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8 58 54H6z" /></svg></span><b>Vercel</b></div>
           </div>
           <div className="tuccio-capabilities__list">
             {CAPABILITIES.map((item) => (
@@ -890,18 +892,18 @@ export default function PortfolioTuccio() {
         <section className="tuccio-transition tuccio-transition--contact" aria-label="Contact chapter transition">
           <span className="tuccio-transition__ghost" aria-hidden="true">LET&apos;S</span>
           <span className="tuccio-transition__label">CHAPTER 04 / START A CONVERSATION</span>
-          <h2 className="tuccio-transition__word">Contact<span>.</span></h2>
+          <h2 className="tuccio-transition__word">Let&apos;s talk<span>.</span></h2>
           <span className="tuccio-transition__hint">THE NEXT PART STARTS HERE</span>
         </section>
 
         <section className="tuccio-contact" id="contact" data-nav-section="contact" aria-labelledby="tuccio-contact-title">
           <div className="tuccio-contact__top">
-            <p className="tuccio-kicker"><span className="tuccio-square" /> HAVE A GOOD PROBLEM?</p>
+            <p className="tuccio-kicker"><span className="tuccio-square" /> GET IN TOUCH</p>
             <span>OPEN TO INTERNSHIPS / FULL-TIME ROLES / COLLABORATIONS</span>
           </div>
           <div className="tuccio-contact__hero">
-            <h2 id="tuccio-contact-title">Let&apos;s build<br /><em>something useful.</em></h2>
-            <p>Have an idea, an opportunity or a system that needs to work better? I&apos;d like to hear about it.</p>
+            <h2 id="tuccio-contact-title">Get<br /><em>in touch.</em></h2>
+            <p>Have an idea, an opportunity or a system that needs to work better? I&apos;d love to hear from you.</p>
           </div>
           <div className="tuccio-contact__grid">
             <div className="tuccio-contact__direct">
@@ -910,17 +912,12 @@ export default function PortfolioTuccio() {
                 <a href="https://github.com/mohammed-arif-23" target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>
                 <a href="https://linkedin.com/in/mohammedarif2303" target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal /></a>
               </div>
+            </div>
+            <div className="tuccio-contact__aside">
+              <p>I&apos;m open to internships, full-time roles and interesting collaborations.</p>
+              <a className="tuccio-contact__cta" href="mailto:mohammedarif2303@gmail.com">Send a message <Arrow diagonal /></a>
               <div className="tuccio-contact__stamp"><TowerStamp /></div>
             </div>
-            <form className="tuccio-contact-form" onSubmit={handleSubmit}>
-              <label>Your name<input name="name" type="text" placeholder="Name" autoComplete="name" required /></label>
-              <label>Email address<input name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></label>
-              <label>What are you thinking about?<textarea name="message" rows={4} placeholder="A little context helps..." required /></label>
-              <button type="submit" disabled={formState === 'sending' || formState === 'sent'}>
-                <span>{formState === 'sending' ? 'Sending...' : formState === 'sent' ? 'Message sent' : 'Send message'}</span><Arrow diagonal />
-              </button>
-              <p className="tuccio-contact-form__status" aria-live="polite">{formMessage}</p>
-            </form>
           </div>
         </section>
 
