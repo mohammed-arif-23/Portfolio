@@ -781,6 +781,15 @@ export default function PortfolioTuccio() {
               <div><span>LAUNCH</span><p>Domain, SSL, hosting, deployment and technical SEO checks.</p></div>
             </div>
           </article>
+
+          <article className="tuccio-experience__other">
+            <div>
+              <span>03 / FREELANCE</span>
+              <h3>Video editor<span>.</span></h3>
+            </div>
+            <p>Content production and editing for digital communication—another part of the work where timing, hierarchy and a clear message matter.</p>
+            <span className="tuccio-experience__other-note">FREELANCE / CONTENT PRODUCTION</span>
+          </article>
         </section>
 
         <section className="tuccio-colleges" aria-labelledby="tuccio-colleges-title">
@@ -828,6 +837,12 @@ export default function PortfolioTuccio() {
             <div><span>EARLY EXPERIENCE</span><b>CUDA Python &amp; NVIDIA Boards</b><small>ADVI Group of Technologies · 25 days · 2025</small></div>
           </div>
           <div className="tuccio-about__stamp"><TowerStamp /></div>
+        </section>
+
+        <section className="tuccio-stats" aria-label="Portfolio highlights">
+          <div><strong>10<span>+</span></strong><p>Projects built</p></div>
+          <div><strong>1<em> yr</em></strong><p>Professional experience</p></div>
+          <div><strong>8.4</strong><p>CGPA / B.Tech IT</p></div>
         </section>
 
         <section className="tuccio-philosophy" aria-labelledby="tuccio-philosophy-title">
