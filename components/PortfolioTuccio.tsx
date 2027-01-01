@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import ProjectGallery, { type GalleryImage, type ProjectKind } from './portfolio/ProjectGallery';
 import MonogramPlate from './portfolio/MonogramPlate';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -17,10 +18,13 @@ type FeaturedWork = {
   summary: string;
   details: string[];
   links: WorkLink[];
-  screenshot: string;
-  screenshotAlt: string;
+  kind: ProjectKind;
+  shortName: string;
+  images: GalleryImage[];
 };
+const archiveGroups = { all: 'All projects', web: 'Web apps', ai: 'AI & data', tools: 'Tools & experiments' } as const;
 type ArchiveWork = {
+  group: Exclude<keyof typeof archiveGroups, 'all'>;
   number: string;
   title: string;
   category: string;
@@ -33,7 +37,7 @@ const FEATURED_WORK: FeaturedWork[] = [
     number: '01',
     title: 'College websites',
     category: 'INSTITUTIONAL WEB / PHP + MYSQL',
-    summary: 'Three college platforms built around the people who publish, study and enquire.',
+    summary: 'I built the publishing, results and admissions workflows for three colleges in Salem.',
     details: [
       'AVS Engineering College — a PHP/MySQL headless CMS with REST APIs for the public website.',
       'Sakthi Kailash Women’s College — a mobile-first PHP results portal using JSON, registration number and date of birth, with symposium registration and coordinator access.',
@@ -44,14 +48,19 @@ const FEATURED_WORK: FeaturedWork[] = [
       { label: 'Sakthi Kailash Women’s College', href: 'https://sakthikailashcollege.ac.in/' },
       { label: 'AVS College of Arts & Science', href: 'https://www.avscollegeomalur.edu.in/' },
     ],
-    screenshot: '/images/case-avs-engineering-live.jpg',
-    screenshotAlt: 'AVS Engineering College homepage',
+    kind: 'campus',
+    shortName: 'College websites',
+    images: [
+      { label: 'Engineering', src: '/images/case-avs-engineering-live.jpg', alt: 'AVS Engineering College website' },
+      { label: 'Sakthi Kailash', src: '/images/project-thumb-sswc.png', alt: 'Sakthi Kailash Women’s College website' },
+      { label: 'Omalur', src: '/images/case-avs-omalur-live.jpg', alt: 'AVS College of Arts & Science website' },
+    ],
   },
   {
     number: '02',
     title: 'Valli Super Speciality Hospital',
     category: 'HEALTHCARE / PRODUCT ENGINEERING',
-    summary: 'Software, public web and event systems built inside a working hospital environment.',
+    summary: 'I built the registration system that verified payments and confirmed places for 2,000+ registrations across three hospital events.',
     details: [
       'A Next.js event-registration platform that processed 2,000+ paid registrations across three events, with server-side Razorpay verification and automated confirmation emails.',
       'A MERN marketing PWA used by 15+ staff, alongside task-management and performance tools for hospital teams.',
@@ -60,14 +69,19 @@ const FEATURED_WORK: FeaturedWork[] = [
     links: [
       { label: 'Valli Hospital website', href: 'https://www.vallihospital.in/' },
     ],
-    screenshot: '/images/case-valli-home.jpg',
-    screenshotAlt: 'Valli Super Speciality Hospital homepage',
+    kind: 'hospital',
+    shortName: 'Valli Hospital',
+    images: [
+      { label: 'Website', src: '/images/case-valli-home.jpg', alt: 'Valli Super Speciality Hospital homepage' },
+      { label: 'Conference', src: '/images/editorial/arise-conference.jpg', alt: 'ARISE conference campaign artwork' },
+      { label: 'Registration', src: '/images/editorial/arise-registration.jpg', alt: 'ARISE registration campaign artwork' },
+    ],
   },
   {
     number: '03',
     title: 'HashPrime',
     category: 'FULL-STACK PRODUCT / DIGITAL OPERATIONS',
-    summary: 'A connected brand, public website, application and internal operating system.',
+    summary: 'I built the public site and the staff workflows for reviewing identities, verifying deposits and handling support requests.',
     details: [
       'Designed the public website and built the product experience with Next.js, MongoDB and Tailwind CSS.',
       'Implemented time-based two-factor authentication and admin workflows for identity review, deposit verification and support tickets.',
@@ -78,14 +92,20 @@ const FEATURED_WORK: FeaturedWork[] = [
       { label: 'Business experience', href: 'https://www.hashprime.in/hash-prime-groups' },
       { label: 'Features', href: 'https://www.hashprime.in/features' },
     ],
-    screenshot: '/images/case-hashprime-home.jpg',
-    screenshotAlt: 'HashPrime public website',
+    kind: 'platform',
+    shortName: 'HashPrime',
+    images: [
+      { label: 'Website', src: '/images/case-hashprime-home.jpg', alt: 'HashPrime public website' },
+      { label: 'Features', src: '/images/case-hashprime-features.jpg', alt: 'HashPrime product features page' },
+      { label: 'Portal', src: '/images/case-hashprime-portal.jpg', alt: 'HashPrime sign-in portal' },
+    ],
   },
 ];
 
 const ARCHIVE_WORK: ArchiveWork[] = [
   {
     number: '04',
+    group: 'tools',
     title: '360° AVS Campus Tour',
     category: 'IMMERSIVE WEB / PANORAMIC NAVIGATION',
     summary: 'A campus tour built from connected panoramic photographs, a draggable viewer and scene hotspots.',
@@ -93,6 +113,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '05',
+    group: 'tools',
     title: 'V8 Engine Digital Twin',
     category: '3D / PHYSICS / TELEMETRY',
     summary: 'An interactive vehicle simulator combining engine and car dynamics, real-time 3D, telemetry and analytics.',
@@ -100,6 +121,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '06',
+    group: 'ai',
     title: 'ScreenCoder',
     category: 'AI / DESIGN TOOLING',
     summary: 'Turns a paper sketch into an editable interface with a shared design document, inspector and live preview.',
@@ -107,6 +129,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '07',
+    group: 'ai',
     title: 'Interview IQ',
     category: 'AI / INTERVIEW PRACTICE',
     summary: 'A practice studio for recording answers, correcting transcripts and comparing a first response with a retry.',
@@ -114,6 +137,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '08',
+    group: 'ai',
     title: 'LeanSphere',
     category: 'AI / LEARNING MANAGEMENT',
     summary: 'A full-stack learning platform with student and admin experiences, study assistance and learning workflows.',
@@ -121,6 +145,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '09',
+    group: 'ai',
     title: 'Zero-Waste Packaging Recommender',
     category: 'SUSTAINABILITY / RECOMMENDATION SYSTEM',
     summary: 'Recommends packaging materials using product traits, fragility, cost and environmental-impact estimates.',
@@ -128,6 +153,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '10',
+    group: 'web',
     title: 'Certificate PWA',
     category: 'PWA / DOCUMENT GENERATION',
     summary: 'An installable certificate workflow with email verification, PDF generation and a feedback system.',
@@ -135,6 +161,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '11',
+    group: 'tools',
     title: 'Service Monitor',
     category: 'DASHBOARD / OBSERVABILITY',
     summary: 'A 30-day service-usage triage dashboard with a Node API, filters, data-quality checks and ECharts trends.',
@@ -142,6 +169,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '12',
+    group: 'web',
     title: 'CinemaHub',
     category: 'FULL-STACK / BOOKING PLATFORM',
     summary: 'A movie discovery and ticket-booking application with showtimes, interactive seat selection and booking history.',
@@ -149,6 +177,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '13',
+    group: 'web',
     title: 'ShopWeb',
     category: 'E-COMMERCE / NEXT.JS',
     summary: 'A responsive shopping application with Firebase authentication and a synchronised cart.',
@@ -156,6 +185,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '14',
+    group: 'ai',
     title: 'AI Movie Recommender',
     category: 'MACHINE LEARNING / RECOMMENDATIONS',
     summary: 'A Streamlit app that recommends films using genre similarity and release-year proximity.',
@@ -163,6 +193,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '15',
+    group: 'ai',
     title: 'Handwritten Digit Recognition',
     category: 'COMPUTER VISION / PYTORCH',
     summary: 'Separates multiple handwritten digits with OpenCV and classifies each crop using a CNN.',
@@ -170,6 +201,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '16',
+    group: 'tools',
     title: 'Healthcare campaigns & Python automation',
     category: 'CREATIVE PRODUCTION / AUTOMATION',
     summary: 'Conference identities, registration creatives, session layouts, print assets, CSV-driven email and image-text workflows.',
@@ -177,6 +209,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '17',
+    group: 'tools',
     title: 'No-Due Generator',
     category: 'COLLEGE UTILITY / WEB APP',
     summary: 'A focused college utility build.',
@@ -184,6 +217,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '18',
+    group: 'web',
     title: 'Maruthuva Vazhikati',
     category: 'HEALTHCARE / BILINGUAL GUIDANCE',
     summary: 'Tamil and English patient guidance for specialties, diagnostics, medical travel, elder care and follow-ups, with a facilitator partner programme.',
@@ -191,6 +225,7 @@ const ARCHIVE_WORK: ArchiveWork[] = [
   },
   {
     number: '19',
+    group: 'ai',
     title: 'Tutovyn',
     category: 'AI CLASSROOM / MULTI-AGENT LEARNING',
     summary: 'An AI classroom with teacher, assistant and classmates, voice doubts, generated lessons, simulations and quizzes.',
@@ -239,43 +274,33 @@ function LogoMark() {
 
 function FeaturedProject({ project }: { project: FeaturedWork }) {
   return (
-    <article className="tuccio-featured-work tuccio-reveal">
-      <div className="tuccio-featured-work__index">
-        <span>{project.number}</span>
-        <span>SELECTED WORK</span>
+    <article className="work-case" id={'case-' + project.kind} data-kind={project.kind}>
+      <div className="work-case__body">
+        <p className="work-case__category"><span>{project.number}</span> {project.category.split(' / ')[0]}</p>
+        <h3>{project.title}</h3>
+        <p className="work-case__summary">{project.summary}</p>
+        <details className="work-case__notes">
+          <summary>Implementation notes</summary>
+          <ul>{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+        </details>
+        <div className="work-case__links">{project.links.map(link => (
+          <a href={link.href} key={link.href} target="_blank" rel="noreferrer">{link.label}<Arrow diagonal /></a>
+        ))}</div>
       </div>
-      <div className="tuccio-featured-work__body">
-        <div className="tuccio-featured-work__copy">
-          <p className="tuccio-kicker">{project.category}</p>
-          <h3>{project.title}<span>.</span></h3>
-          <p className="tuccio-featured-work__summary">{project.summary}</p>
-          <ul>
-            {project.details.map((detail) => <li key={detail}>{detail}</li>)}
-          </ul>
-          <div className="tuccio-featured-work__links">
-            {project.links.map((link) => (
-              <a href={link.href} key={link.href} target="_blank" rel="noreferrer">
-                {link.label}<Arrow diagonal />
-              </a>
-            ))}
-          </div>
-        </div>
-        <a className="project-preview" href={project.links[0].href} aria-label={project.links[0].label} target="_blank" rel="noreferrer">
-          <span className="project-preview__url">{new URL(project.links[0].href).hostname.replace(/^www\./, '')}<Arrow diagonal /></span>
-          <img src={project.screenshot} alt={project.screenshotAlt} width="1280" height="720" loading="lazy" />
-        </a>
-      </div>
+      <ProjectGallery kind={project.kind} title={project.title} images={project.images} />
     </article>
   );
 }
 
 function ArchiveRow({ project }: { project: ArchiveWork }) {
   return (
-    <a className="tuccio-archive-row" href={project.href} target="_blank" rel="noreferrer">
-      <span className="tuccio-archive-row__number">{project.number}</span>
-      <span className="tuccio-archive-row__name">{project.title}</span>
-      <span className="tuccio-archive-row__category">{project.category}</span>
-      <span className="tuccio-archive-row__summary">{project.summary}</span>
+    <a className="archive-item" data-group={project.group} href={project.href} target="_blank" rel="noreferrer">
+      <span className="archive-item__number">{project.number}</span>
+      <div className="archive-item__text">
+        <span className="archive-item__category">{project.category.split(' / ')[0]}</span>
+        <h4>{project.title}</h4>
+        <p>{project.summary}</p>
+      </div>
       <Arrow diagonal />
     </a>
   );
@@ -319,7 +344,7 @@ export default function PortfolioTuccio() {
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
       if (visible) setActiveSection(visible.target.getAttribute('data-nav-section') || 'home');
-    }, { rootMargin: '-34% 0px -56% 0px', threshold: [0.1, 0.25, 0.45, 0.65] });
+    }, { rootMargin: '-34% 0px -56% 0px', threshold: 0 });
 
     sections.forEach((section) => observer.observe(section));
 
@@ -377,44 +402,31 @@ export default function PortfolioTuccio() {
           <div className="identity-footer"><span>SALEM, INDIA</span><span>PORTFOLIO / 2027</span></div>
         </section>
 
-        <section className="tuccio-intro tuccio-reveal" aria-labelledby="tuccio-intro-title">
-          <div className="tuccio-intro__eyebrow"><span className="tuccio-square" /> 02 / THE APPROACH</div>
-          <div className="tuccio-intro__grid">
-            <h2 id="tuccio-intro-title">Everything I build<br />starts from a<br /><em>real problem.</em></h2>
-            <div className="tuccio-intro__copy">
-              <p>At Valli, event registration meant following a payment all the way from checkout to the confirmation email. Staff needed to know who had a confirmed place before the doors opened.</p>
-              <p>That platform handled more than 2,000 paid registrations across three events.</p>
-              <a href="#work" className="tuccio-text-link">Explore the work <Arrow /></a>
-            </div>
+        <section className="work-studies" id="work" data-nav-section="work" aria-labelledby="work-heading">
+          <div className="work-head">
+            <h2 id="work-heading">Selected <em>work.</em></h2>
+            <a href="#project-archive">Project archive <Arrow /></a>
           </div>
+          <nav className="work-contents" aria-label="Featured case studies">
+            {FEATURED_WORK.map(project => (
+              <a key={project.kind} href={'#case-' + project.kind}><span>{project.number}</span>{project.shortName}<Arrow /></a>
+            ))}
+          </nav>
+          {FEATURED_WORK.map(project => <FeaturedProject project={project} key={project.number} />)}
         </section>
 
-        <section className="tuccio-work-index" id="work" data-nav-section="work" aria-labelledby="tuccio-work-title">
-          <div className="tuccio-work-index__head tuccio-reveal">
-            <div>
-              <p className="tuccio-kicker"><span className="tuccio-square" /> 03 / SELECTED WORK</p>
-              <h2 id="tuccio-work-title">Built for<br />real <em>people.</em></h2>
-            </div>
-            <div className="tuccio-work-index__side">
-              <p>Three case studies from my work with colleges, a hospital and a financial platform.</p>
-              <span>19 PROJECTS / SELECTED ARCHIVE <Arrow /></span>
-            </div>
-          </div>
-
-          <div className="tuccio-featured-list">
-            {FEATURED_WORK.map((project) => <FeaturedProject project={project} key={project.number} />)}
-          </div>
-
-          <div className="tuccio-archive">
-            <div className="tuccio-archive__heading">
-              <p className="tuccio-kicker"><span className="tuccio-square" /> THE REST / PROJECT ARCHIVE</p>
-              <span>04 — 19</span>
-            </div>
-            <div className="tuccio-archive__list">
-              {ARCHIVE_WORK.map((project) => <ArchiveRow project={project} key={project.number} />)}
-            </div>
-          </div>
-          <div className="tuccio-work-index__foot"><span>01 — 19 / BUILDS & EXPERIMENTS</span></div>
+        <section id="project-archive" className="work-archive" data-nav-section="work" aria-labelledby="archive-heading">
+          <div className="archive-head"><h2 id="archive-heading">Project <em>archive.</em></h2></div>
+          <fieldset className="archive-filter">
+            <legend className="sr-only">Filter projects</legend>
+            {(Object.entries(archiveGroups) as [keyof typeof archiveGroups, string][]).map(([group, label]) => (
+              <label key={group}>
+                <input type="radio" name="archive-group" value={group} defaultChecked={group === 'all'} />
+                <span>{label} <small>{group === 'all' ? ARCHIVE_WORK.length : ARCHIVE_WORK.filter(work => work.group === group).length}</small></span>
+              </label>
+            ))}
+          </fieldset>
+          <div className="archive-list">{ARCHIVE_WORK.map(project => <ArchiveRow project={project} key={project.number} />)}</div>
         </section>
 
         <section className="tuccio-experience" id="experience" aria-labelledby="tuccio-experience-title">
