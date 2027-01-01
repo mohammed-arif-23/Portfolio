@@ -214,6 +214,18 @@ body {
   color: var(--tuccio-paper);
   font: 400 clamp(5.5rem, 18vw, 16rem)/.78 var(--tuccio-serif);
   letter-spacing: -.09em;
+  white-space: nowrap;
+}
+
+.tuccio-loader__word > span {
+  display: inline-block;
+}
+
+.tuccio-loader__dot {
+  display: inline-block;
+  color: var(--tuccio-yellow);
+  font-style: normal;
+  opacity: 0;
 }
 
 .tuccio-loader__word::first-letter {
@@ -422,7 +434,7 @@ body {
 
 .tuccio-hero__title {
   max-width: 10ch;
-  font: 400 clamp(5.1rem, 10.5vw, 12rem)/.79 var(--tuccio-serif);
+  font: 400 clamp(5.1rem, 9.4vw, 10.8rem)/.79 var(--tuccio-serif);
   letter-spacing: -.075em;
   font-variation-settings: "opsz" 80;
 }
@@ -1975,7 +1987,7 @@ body {
   }
 
   .tuccio-hero__title {
-    font-size: clamp(5rem, 10vw, 8.5rem);
+    font-size: clamp(5rem, 9.5vw, 8rem);
   }
 
   .tuccio-experience__responsibilities,

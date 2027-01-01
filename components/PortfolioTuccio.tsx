@@ -324,6 +324,7 @@ export default function PortfolioTuccio() {
   const loaderRef = useRef<HTMLDivElement>(null);
   const loaderWordRef = useRef<HTMLSpanElement>(null);
   const loaderCountRef = useRef<HTMLSpanElement>(null);
+  const loaderDotRef = useRef<HTMLElement>(null);
   const loaderBarRef = useRef<HTMLSpanElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -334,9 +335,10 @@ export default function PortfolioTuccio() {
     const loader = loaderRef.current;
     const word = loaderWordRef.current;
     const count = loaderCountRef.current;
+    const dot = loaderDotRef.current;
     const bar = loaderBarRef.current;
     const root = rootRef.current;
-    if (!loader || !word || !count || !bar || !root) return undefined;
+    if (!loader || !word || !count || !dot || !bar || !root) return undefined;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
@@ -360,6 +362,7 @@ export default function PortfolioTuccio() {
 
     gsap.set(page, { autoAlpha: 0 });
     gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
+    gsap.set(dot, { autoAlpha: 0, y: 8 });
     word.textContent = 'A';
     setProgress(12);
 
@@ -372,7 +375,8 @@ export default function PortfolioTuccio() {
       .call(() => { word.textContent = 'ARIF'; setProgress(76); })
       .to(bar, { scaleX: 0.76, duration: 0.38 }, '<')
       .to({}, { duration: 0.12 })
-      .call(() => { word.textContent = 'ARIF.'; setProgress(100); })
+      .call(() => { word.textContent = 'ARIF'; setProgress(100); })
+      .to(dot, { autoAlpha: 1, y: 0, duration: 0.2, ease: 'power2.out' }, '<')
       .to(bar, { scaleX: 1, duration: 0.28 }, '<')
       .to(loader, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.82, ease: 'expo.inOut' }, '+=0.18')
       .to(page, { autoAlpha: 1, duration: 0.45 }, '-=0.48');
@@ -436,41 +440,59 @@ export default function PortfolioTuccio() {
         });
       });
 
+      const desktopTransitions = window.matchMedia('(min-width: 761px)').matches;
       gsap.utils.toArray<HTMLElement>('.tuccio-transition', root).forEach((section) => {
         const title = section.querySelector<HTMLElement>('.tuccio-transition__word');
         const ghost = section.querySelector<HTMLElement>('.tuccio-transition__ghost');
         if (!title) return;
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: '+=92%',
-            scrub: 1,
-            pin: true,
-            anticipatePin: 1,
-          },
-        });
-        timeline.fromTo(title, {
-          scale: 1.42,
-          opacity: 0.25,
-          filter: 'blur(22px)',
-          letterSpacing: '-0.12em',
-        }, {
-          scale: 1,
-          opacity: 1,
-          filter: 'blur(0px)',
-          letterSpacing: '-0.075em',
-          duration: 0.55,
-          ease: 'power3.out',
-        }, 0);
-        timeline.to(title, {
-          scale: 0.88,
-          opacity: 0,
-          filter: 'blur(16px)',
-          duration: 0.45,
-          ease: 'power2.in',
-        }, 0.55);
-        if (ghost) timeline.fromTo(ghost, { opacity: 0, scale: 0.75 }, { opacity: 0.1, scale: 1.1, duration: 0.6 }, 0.12);
+
+        if (desktopTransitions) {
+          const timeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: 'top top',
+              end: '+=92%',
+              scrub: 1,
+              pin: true,
+              anticipatePin: 1,
+            },
+          });
+          timeline.fromTo(title, {
+            scale: 1.42,
+            opacity: 0.25,
+            filter: 'blur(22px)',
+            letterSpacing: '-0.12em',
+          }, {
+            scale: 1,
+            opacity: 1,
+            filter: 'blur(0px)',
+            letterSpacing: '-0.075em',
+            duration: 0.55,
+            ease: 'power3.out',
+          }, 0);
+          timeline.to(title, {
+            scale: 0.88,
+            opacity: 0,
+            filter: 'blur(16px)',
+            duration: 0.45,
+            ease: 'power2.in',
+          }, 0.55);
+          if (ghost) timeline.fromTo(ghost, { opacity: 0, scale: 0.75 }, { opacity: 0.1, scale: 1.1, duration: 0.6 }, 0.12);
+        } else {
+          gsap.fromTo(title, { scale: 1.16, opacity: 0.3, filter: 'blur(14px)' }, {
+            scale: 1,
+            opacity: 1,
+            filter: 'blur(0px)',
+            ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top 78%', end: 'center center', scrub: 0.65 },
+          });
+          if (ghost) gsap.fromTo(ghost, { opacity: 0, scale: 0.82 }, {
+            opacity: 0.08,
+            scale: 1.04,
+            ease: 'none',
+            scrollTrigger: { trigger: section, start: 'top 75%', end: 'center center', scrub: 0.65 },
+          });
+        }
       });
 
       gsap.utils.toArray<HTMLElement>('.tuccio-stamp', root).forEach((stamp, index) => {
@@ -558,7 +580,7 @@ export default function PortfolioTuccio() {
         <div className="tuccio-loader__top"><span>PORTFOLIO / 2027</span><span>LOADING EXPERIENCE</span></div>
         <div className="tuccio-loader__center">
           <LoaderMark />
-          <span className="tuccio-loader__word" ref={loaderWordRef}>A</span>
+          <span className="tuccio-loader__word"><span ref={loaderWordRef}>A</span><i className="tuccio-loader__dot" ref={loaderDotRef}>.</i></span>
         </div>
         <div className="tuccio-loader__bottom">
           <div className="tuccio-loader__track"><span ref={loaderBarRef} /></div>
