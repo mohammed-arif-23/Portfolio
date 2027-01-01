@@ -324,7 +324,7 @@ export default function PortfolioTuccio() {
   const loaderRef = useRef<HTMLDivElement>(null);
   const loaderWordRef = useRef<HTMLSpanElement>(null);
   const loaderCountRef = useRef<HTMLSpanElement>(null);
-  const loaderDotRef = useRef<HTMLElement>(null);
+  const loaderDotRef = useRef<HTMLIElement>(null);
   const loaderBarRef = useRef<HTMLSpanElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -347,6 +347,10 @@ export default function PortfolioTuccio() {
     }
 
     const page = root.querySelector<HTMLElement>('.tuccio-page');
+    if (!page) {
+      loader.style.display = 'none';
+      return undefined;
+    }
     const setProgress = (value: number) => {
       count.textContent = String(value).padStart(2, '0') + '%';
       gsap.set(bar, { scaleX: value / 100 });
@@ -356,7 +360,7 @@ export default function PortfolioTuccio() {
       defaults: { ease: 'power3.inOut' },
       onComplete: () => {
         loader.style.display = 'none';
-        if (page) gsap.set(page, { clearProps: 'visibility,opacity,transform' });
+        gsap.set(page, { clearProps: 'visibility,opacity,transform' });
       },
     });
 
@@ -381,7 +385,7 @@ export default function PortfolioTuccio() {
       .to(loader, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.82, ease: 'expo.inOut' }, '+=0.18')
       .to(page, { autoAlpha: 1, duration: 0.45 }, '-=0.48');
 
-    return () => timeline.kill();
+    return () => { timeline.kill(); };
   }, []);
 
   useEffect(() => {
