@@ -1,0 +1,224 @@
+/* The opening and the letterform share a drawing so the reveal has a physical destination. */
+@font-face {
+  font-family: "Satoshi Display";
+  src: url("/fonts/satoshi-900.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+.identity-hero {
+  --plate-paper: #edbe55;
+  --plate-ink: #31223c;
+  min-height: calc(100svh - 5.2rem);
+  padding: clamp(2.2rem,5vh,4rem) var(--tuccio-gutter) 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.identity-hero__layout {
+  width: 100%;
+  max-width: 100rem;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem,5vw,7rem);
+  align-items: center;
+  padding-bottom: clamp(2.2rem,6vh,5rem);
+}
+
+.identity-role, .identity-footer, .identity-plate figcaption, .plate-switch,
+.plate-intro__caption, .project-preview__url {
+  font: 500 clamp(.65rem,.7vw,.78rem)/1.4 var(--tuccio-mono);
+  letter-spacing: .06em;
+}
+
+.identity-role {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  text-transform: uppercase;
+}
+
+.identity-role i {
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  background: #2d6148;
+  box-shadow: 0 0 0 3px #2d614815;
+}
+
+.identity-copy h1 {
+  margin: clamp(1.4rem,3vh,2.5rem) 0;
+  font: 900 clamp(4.1rem,7.9vw,9.8rem)/.95 "Satoshi Display", var(--tuccio-sans);
+  letter-spacing: -.055em;
+}
+
+.identity-copy h1 span, .identity-copy h1 em { display: block; }
+
+.identity-copy h1 em {
+  font: italic 400 1.62em/.89 var(--tuccio-serif);
+  letter-spacing: -.062em;
+  color: var(--plate-ink);
+}
+
+.identity-lead {
+  max-width: 32ch;
+  color: #49433d;
+  font: 400 clamp(1.1rem,1.5vw,1.55rem)/1.41 var(--tuccio-sans);
+}
+
+.tuccio-root .identity-work {
+  margin-top: clamp(1.5rem,3vh,2.5rem);
+  width: fit-content;
+  display: inline-flex;
+  gap: 1.75rem;
+  align-items: center;
+  border-bottom: 1px solid currentColor;
+  padding: .45rem 0;
+  font-weight: 500;
+}
+
+.identity-work .tuccio-arrow { transform: rotate(45deg); }
+.identity-work:hover .tuccio-arrow { transform: translate(2px,2px) rotate(45deg); }
+
+.identity-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--tuccio-rule);
+  color: #59544b;
+}
+
+.identity-plate {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  padding: clamp(1rem,1.6vw,1.75rem);
+  align-content: space-between;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1.05;
+  background-color: var(--plate-paper);
+  background-image: radial-gradient(#5b471d38 .65px, transparent .85px);
+  background-size: 5px 5px;
+  color: var(--plate-ink);
+  border-radius: 4px;
+}
+
+.identity-plate figcaption {
+  position: absolute;
+  inset: 1.2rem 1.4rem auto;
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.plate-stage { position: absolute; inset: 8% 3% 10%; display: grid; place-items: center; }
+.plate-sculpture, .plate-guides { width: 100%; height: auto; }
+.plate-guides { position: absolute; fill: none; stroke: #35233c; stroke-width: .7; opacity: .45; stroke-dasharray: 2 5; }
+.plate-layer { fill: #e6a844; stroke: #392b3c; stroke-width: 1.35; }
+.plate-face { fill: #34273d; stroke: #251d2b; stroke-width: 1.5; }
+.identity-plate[data-wire="true"] .plate-layer, .identity-plate[data-wire="true"] .plate-face {
+  fill: transparent;
+  stroke: #32243c;
+  stroke-width: .95;
+}
+.plate-stage .plate-sculpture { position: relative; transition: transform .6s var(--tuccio-ease); }
+.identity-plate[data-wire="true"] .plate-sculpture { transform: rotate(5deg) scale(.94); }
+
+.plate-switch {
+  position: absolute;
+  bottom: 1rem;
+  right: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .8rem;
+  min-height: 2.75rem;
+  background: var(--plate-paper);
+  color: var(--plate-ink);
+  border: 1px solid #38273e66;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.tuccio-root .plate-switch { font-family: var(--tuccio-mono); font-size: .75rem; }
+.plate-switch span { font-size: 1.35rem; line-height: 1; }
+.plate-switch[aria-pressed="true"] { background: var(--plate-ink); color: var(--plate-paper); }
+
+.plate-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--plate-paper);
+  animation: plate-release .01s 2.25s forwards;
+}
+
+.plate-intro[hidden] { display: none; }
+.plate-intro .plate-sculpture { width: min(64vw, 53vh, 33rem); }
+.plate-intro .plate-layer { animation: layer-in .85s cubic-bezier(.22,1,.36,1) both; }
+.plate-intro .plate-face { animation: face-in 1.1s ease both; }
+.plate-intro__caption {
+  position: absolute;
+  inset: auto var(--tuccio-gutter) 8%;
+  border-top: 1px solid currentColor;
+  padding-top: .75rem;
+  display: flex;
+  justify-content: space-between;
+  animation: caption-out .18s 1.12s both;
+}
+@keyframes layer-in { from { stroke-dasharray: 1450; stroke-dashoffset: 1450; fill-opacity: 0; } to { stroke-dasharray: 1450; stroke-dashoffset: 0; fill-opacity: 1; } }
+@keyframes face-in { from { fill-opacity: 0; stroke-opacity: 0; } 45% { fill-opacity: 0; stroke-opacity: 1; } to { fill-opacity: 1; } }
+@keyframes caption-out { to { opacity: 0; } }
+@keyframes plate-release { to { visibility: hidden; } }
+
+.tuccio-featured-work__body { grid-template-columns: minmax(0,1fr) minmax(0,.95fr); gap: clamp(2rem,4vw,5rem); }
+.project-preview {
+  width: 100%;
+  display: block;
+  padding: clamp(1.1rem,3.5vw,3.75rem) clamp(1rem,2.3vw,3rem);
+  background: #d8dfcc;
+  border-radius: 3px;
+}
+.tuccio-featured-work:nth-child(2) .project-preview { background: #d8e0ed; }
+.tuccio-featured-work:nth-child(3) .project-preview { background: #d8cddd; }
+.project-preview__url {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2rem;
+  padding: .45rem .75rem;
+  background: var(--tuccio-paper-light);
+  font-size: .64rem;
+  border-radius: 4px 4px 0 0;
+}
+.project-preview img { display: block; width: 100%; height: auto; box-shadow: 0 10px 15px -12px #332c39; }
+.project-preview:hover .tuccio-arrow { transform: translate(2px,-2px); }
+.tuccio-intro h2, .tuccio-work-index h2, .tuccio-experience__head h2,
+.tuccio-about__heading h2, .tuccio-capabilities__head h2, .tuccio-contact__copy h2,
+.tuccio-featured-work__copy h3 { line-height: .98; letter-spacing: -.045em; }
+.tuccio-featured-work__copy li, .tuccio-archive-row__summary, .tuccio-capability p { font-size: .98rem; }
+@media (min-width: 761px) and (max-width: 900px) {
+  .tuccio-capabilities { grid-template-columns: 1fr; gap: 3rem; }
+}
+@media (max-width: 900px) {
+  .tuccio-featured-work__body { grid-template-columns: 1fr; }
+  .project-preview { max-width: 40rem; }
+}
+@media (max-width: 760px) {
+  .identity-hero { min-height: auto; padding-top: 2rem; }
+  .identity-hero__layout { grid-template-columns: 1fr; gap: 2rem; padding-bottom: 1.2rem; }
+  .identity-copy h1 { font-size: clamp(3.25rem,13vw,5.65rem); }
+  .identity-copy h1 em { font-size: 1.35em; }
+  .identity-plate { aspect-ratio: 1.25; max-width: 34rem; }
+  .plate-stage { inset: 10% 12% 12%; }
+  .plate-switch { bottom: .65rem; right: .7rem; }
+  .identity-plate figcaption { inset: .8rem .9rem auto; font-size: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate-intro { display: none; }
+}

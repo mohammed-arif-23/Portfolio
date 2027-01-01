@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import MonogramPlate from './portfolio/MonogramPlate';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -16,7 +17,8 @@ type FeaturedWork = {
   summary: string;
   details: string[];
   links: WorkLink[];
-  mark: string;
+  screenshot: string;
+  screenshotAlt: string;
 };
 type ArchiveWork = {
   number: string;
@@ -42,7 +44,8 @@ const FEATURED_WORK: FeaturedWork[] = [
       { label: 'Sakthi Kailash Women’s College', href: 'https://sakthikailashcollege.ac.in/' },
       { label: 'AVS College of Arts & Science', href: 'https://www.avscollegeomalur.edu.in/' },
     ],
-    mark: '03',
+    screenshot: '/images/case-avs-engineering-live.jpg',
+    screenshotAlt: 'AVS Engineering College homepage',
   },
   {
     number: '02',
@@ -57,7 +60,8 @@ const FEATURED_WORK: FeaturedWork[] = [
     links: [
       { label: 'Valli Hospital website', href: 'https://www.vallihospital.in/' },
     ],
-    mark: 'V',
+    screenshot: '/images/case-valli-home.jpg',
+    screenshotAlt: 'Valli Super Speciality Hospital homepage',
   },
   {
     number: '03',
@@ -74,7 +78,8 @@ const FEATURED_WORK: FeaturedWork[] = [
       { label: 'Business experience', href: 'https://www.hashprime.in/hash-prime-groups' },
       { label: 'Features', href: 'https://www.hashprime.in/features' },
     ],
-    mark: 'H',
+    screenshot: '/images/case-hashprime-home.jpg',
+    screenshotAlt: 'HashPrime public website',
   },
 ];
 
@@ -255,14 +260,10 @@ function FeaturedProject({ project }: { project: FeaturedWork }) {
             ))}
           </div>
         </div>
-        <div className="tuccio-featured-work__mark" aria-hidden="true">
-          <span>{project.mark}</span>
-          <svg viewBox="0 0 240 240">
-            <circle cx="120" cy="120" r="93" />
-            <circle cx="120" cy="120" r="67" />
-            <path d="M28 120h184M120 28v184M55 55l130 130M185 55 55 185" />
-          </svg>
-        </div>
+        <a className="project-preview" href={project.links[0].href} aria-label={project.links[0].label} target="_blank" rel="noreferrer">
+          <span className="project-preview__url">{new URL(project.links[0].href).hostname.replace(/^www\./, '')}<Arrow diagonal /></span>
+          <img src={project.screenshot} alt={project.screenshotAlt} width="1280" height="720" loading="lazy" />
+        </a>
       </div>
     </article>
   );
@@ -282,96 +283,8 @@ function ArchiveRow({ project }: { project: ArchiveWork }) {
 
 export default function PortfolioTuccio() {
   const rootRef = useRef<HTMLElement>(null);
-  const loaderRef = useRef<HTMLDivElement>(null);
-  const loaderWordRef = useRef<HTMLSpanElement>(null);
-  const loaderCountRef = useRef<HTMLSpanElement>(null);
-  const loaderBarRef = useRef<HTMLSpanElement>(null);
-  const wipeRef = useRef<HTMLDivElement>(null);
-  const wipeCircleRef = useRef<HTMLSpanElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const loader = loaderRef.current;
-    const word = loaderWordRef.current;
-    const count = loaderCountRef.current;
-    const bar = loaderBarRef.current;
-    const wipe = wipeRef.current;
-    const circle = wipeCircleRef.current;
-
-    if (!root || !loader || !word || !count || !bar || !wipe || !circle) return;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let alreadySeen = false;
-    try {
-      alreadySeen = window.sessionStorage.getItem('arif-portfolio-intro') === 'seen';
-    } catch {
-      alreadySeen = false;
-    }
-
-    const skipIntro = () => {
-      loader.style.display = 'none';
-      wipe.style.display = 'none';
-    };
-
-    if (reducedMotion || alreadySeen || window.location.hash || window.scrollY > 40) {
-      skipIntro();
-      return;
-    }
-
-    let cancelled = false;
-    let timeline: gsap.core.Timeline | undefined;
-
-    gsap.set(wipe, { autoAlpha: 0 });
-    gsap.set(circle, { scale: 0.02, transformOrigin: '50% 50%' });
-    gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
-    gsap.set(word, { yPercent: 115, autoAlpha: 0, filter: 'blur(12px)' });
-
-    const setProgress = (value: number) => {
-      count.textContent = String(value).padStart(2, '0') + '%';
-    };
-
-    const ready = Promise.race([
-      document.fonts.ready.then(() => undefined),
-      new Promise<void>((resolve) => window.setTimeout(resolve, 500)),
-    ]);
-
-    ready.then(() => {
-      if (cancelled) return;
-
-      timeline = gsap.timeline({
-        onComplete: () => {
-          loader.style.display = 'none';
-          wipe.style.display = 'none';
-          try {
-            window.sessionStorage.setItem('arif-portfolio-intro', 'seen');
-          } catch {
-            // The page remains usable when storage is unavailable.
-          }
-          ScrollTrigger.refresh();
-        },
-      });
-
-      timeline
-        .call(() => setProgress(32), [], 0)
-        .to(bar, { scaleX: 0.32, duration: 0.24, ease: 'power2.out' }, 0)
-        .to(word, { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.72, ease: 'expo.out' }, 0.02)
-        .call(() => setProgress(68), [], 0.35)
-        .to(bar, { scaleX: 0.68, duration: 0.24, ease: 'power2.inOut' }, 0.35)
-        .call(() => setProgress(100), [], 0.72)
-        .to(bar, { scaleX: 1, duration: 0.22, ease: 'power2.inOut' }, 0.72)
-        .to(loader, { yPercent: -105, duration: 0.62, ease: 'expo.inOut' }, 0.9)
-        .to(wipe, { autoAlpha: 1, duration: 0.01 }, 0.88)
-        .to(circle, { scale: 4, duration: 0.82, ease: 'expo.inOut' }, 1.02)
-        .to(wipe, { autoAlpha: 0, duration: 0.01 }, 1.86);
-    });
-
-    return () => {
-      cancelled = true;
-      timeline?.kill();
-    };
-  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -385,14 +298,8 @@ export default function PortfolioTuccio() {
       }
 
       gsap.utils.toArray<HTMLElement>('.tuccio-reveal', root).forEach((element) => {
-        gsap.fromTo(element, {
-          y: 34,
-          autoAlpha: 0,
-          filter: 'blur(5px)',
-        }, {
+        gsap.fromTo(element, { y: 24 }, {
           y: 0,
-          autoAlpha: 1,
-          filter: 'blur(0px)',
           immediateRender: false,
           duration: 0.9,
           ease: 'power3.out',
@@ -404,17 +311,6 @@ export default function PortfolioTuccio() {
         });
       });
 
-      gsap.fromTo('.tuccio-hero__title-line', {
-        yPercent: 110,
-        autoAlpha: 0,
-      }, {
-        yPercent: 0,
-        autoAlpha: 1,
-        duration: 1.1,
-        stagger: 0.1,
-        ease: 'expo.out',
-        delay: 0.12,
-      });
     }, root);
 
     const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-nav-section]'));
@@ -445,30 +341,6 @@ export default function PortfolioTuccio() {
 
   return (
     <main className="tuccio-root" id="main-content" ref={rootRef}>
-      <noscript>
-        <style>{'.tuccio-loader,.tuccio-name-wipe{display:none!important}.tuccio-page{visibility:visible!important;opacity:1!important}'}</style>
-      </noscript>
-
-      <div className="tuccio-loader" ref={loaderRef} role="status" aria-live="polite">
-        <div className="tuccio-loader__top">
-          <span>T MOHAMMED ARIF</span>
-          <span>LOADING EXPERIENCE</span>
-        </div>
-        <div className="tuccio-loader__center">
-          <span className="tuccio-loader__word" ref={loaderWordRef}>Arif<span>.</span></span>
-        </div>
-        <div className="tuccio-loader__bottom">
-          <div className="tuccio-loader__track"><span ref={loaderBarRef} /></div>
-          <span className="tuccio-loader__count" ref={loaderCountRef}>00%</span>
-          <span className="tuccio-loader__note">PORTFOLIO / 2027</span>
-        </div>
-      </div>
-
-      <div className="tuccio-name-wipe" ref={wipeRef} aria-hidden="true">
-        <span className="tuccio-name-wipe__word">Arif<span>.</span></span>
-        <span className="tuccio-name-wipe__circle" ref={wipeCircleRef} />
-      </div>
-
       <div className="tuccio-page">
         <header className="tuccio-nav">
           <a href="#home" className="tuccio-nav__brand" onClick={closeMenu} aria-label="Arif home">
@@ -492,27 +364,17 @@ export default function PortfolioTuccio() {
           </button>
         </header>
 
-        <section className="tuccio-hero" id="home" data-nav-section="home" aria-labelledby="tuccio-hero-title">
-          <div className="tuccio-hero__topline">
-            <p className="tuccio-kicker"><span className="tuccio-square" /> FULL-STACK DEVELOPER</p>
-            <span>SALEM, INDIA / 2027</span>
-          </div>
-          <div className="tuccio-hero__grid">
-            <div className="tuccio-hero__copy">
-              <p className="tuccio-hero__eyebrow">T. MOHAMMED ARIF</p>
-              <h1 className="tuccio-hero__title" id="tuccio-hero-title">
-                <span className="tuccio-hero__title-line">Building</span>
-                <span className="tuccio-hero__title-line tuccio-hero__title-line--highlight">useful products.</span>
-              </h1>
-              <p className="tuccio-hero__summary">I build real-world software, AI experiences and digital systems — from the first interface to the details that make them work after launch.</p>
-              <div className="tuccio-hero__meta">
-                <span>FULL-STACK DEVELOPMENT</span>
-                <span className="tuccio-hero__meta-dot">•</span>
-                <span>OPEN FOR OPPORTUNITIES</span>
-              </div>
+        <section className="identity-hero" id="home" data-nav-section="home" aria-labelledby="identity-title">
+          <div className="identity-hero__layout">
+            <div className="identity-copy">
+              <p className="identity-role"><i aria-hidden="true" /> Full-stack developer</p>
+              <h1 id="identity-title"><span>Mohammed</span><em>Arif.</em></h1>
+              <p className="identity-lead">I build software for the people behind hospital desks, college portals and digital classrooms.</p>
+              <a className="identity-work" href="#work">Explore my work <Arrow /></a>
             </div>
+            <MonogramPlate />
           </div>
-          <div className="tuccio-hero__bottom"><span>SCROLL TO EXPLORE</span><span>↓</span></div>
+          <div className="identity-footer"><span>SALEM, INDIA</span><span>PORTFOLIO / 2027</span></div>
         </section>
 
         <section className="tuccio-intro tuccio-reveal" aria-labelledby="tuccio-intro-title">
@@ -520,16 +382,10 @@ export default function PortfolioTuccio() {
           <div className="tuccio-intro__grid">
             <h2 id="tuccio-intro-title">Everything I build<br />starts from a<br /><em>real problem.</em></h2>
             <div className="tuccio-intro__copy">
-              <p>I work across interface design, application logic, APIs, data and deployment. The goal is not just to make a screen look finished — it is to make the product useful to the people relying on it.</p>
-              <p>My strongest work comes from real environments: college websites, hospital operations, product systems and tools that solve repeated problems.</p>
+              <p>At Valli, event registration meant following a payment all the way from checkout to the confirmation email. Staff needed to know who had a confirmed place before the doors opened.</p>
+              <p>That platform handled more than 2,000 paid registrations across three events.</p>
               <a href="#work" className="tuccio-text-link">Explore the work <Arrow /></a>
             </div>
-          </div>
-        </section>
-
-        <section className="tuccio-text-rail" aria-label="Build learn iterate">
-          <div className="tuccio-text-rail__track">
-            <span>BUILD WITH INTENT</span><i>✳</i><span>LEARN BY SHIPPING</span><i>✳</i><span>MAKE IT USEFUL</span><i>✳</i><span>BUILD WITH INTENT</span><i>✳</i><span>LEARN BY SHIPPING</span><i>✳</i><span>MAKE IT USEFUL</span><i>✳</i>
           </div>
         </section>
 
@@ -540,7 +396,7 @@ export default function PortfolioTuccio() {
               <h2 id="tuccio-work-title">Built for<br />real <em>people.</em></h2>
             </div>
             <div className="tuccio-work-index__side">
-              <p>First, the work with real users. Then the products, experiments and systems built along the way.</p>
+              <p>Three case studies from my work with colleges, a hospital and a financial platform.</p>
               <span>19 PROJECTS / SELECTED ARCHIVE <Arrow /></span>
             </div>
           </div>
@@ -558,7 +414,7 @@ export default function PortfolioTuccio() {
               {ARCHIVE_WORK.map((project) => <ArchiveRow project={project} key={project.number} />)}
             </div>
           </div>
-          <div className="tuccio-work-index__foot"><span>01 — 19 / BUILDS & EXPERIMENTS</span><span>TUTOVYN / FINAL FEATURE</span></div>
+          <div className="tuccio-work-index__foot"><span>01 — 19 / BUILDS & EXPERIMENTS</span></div>
         </section>
 
         <section className="tuccio-experience" id="experience" aria-labelledby="tuccio-experience-title">
