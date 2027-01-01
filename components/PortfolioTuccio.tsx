@@ -324,7 +324,7 @@ export default function PortfolioTuccio() {
   const loaderRef = useRef<HTMLDivElement>(null);
   const loaderWordRef = useRef<HTMLSpanElement>(null);
   const loaderCountRef = useRef<HTMLSpanElement>(null);
-  const loaderDotRef = useRef<HTMLIElement>(null);
+  const loaderDotRef = useRef<HTMLElement>(null);
   const loaderBarRef = useRef<HTMLSpanElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
