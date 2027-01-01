@@ -41,13 +41,13 @@ const OPERATING_STRENGTHS = [
   ['Learn by building', 'While studying information technology at AVS Engineering College, I competed in web development and debugging. In 2025 I spent 25 days working with CUDA Python and NVIDIA boards at ADVI.'],
   ['Design for the room', 'For healthcare conferences, I translate the programme into registration creatives, session layouts, pamphlets and Meta campaign assets. The work moves between print, phone screens and the event itself.'],
   ['Automate repeated work', 'I build local Python tools for CSV-driven email, extracting text from images and preparing images for print. Those tools grew out of recurring campaign and administrative work.'],
-  ['Stay after launch', 'My responsibilities continue into publishing, search visibility and troubleshooting. At Valli that means supporting staff software as well as the website patients find through search.'],
+  ['Stay after launch', 'My formal role at Valli ended in December 2026; I continue to provide separate paid on-call support.'],
 ] as const;
 
 const HEALTH_STAGES = [
-  ['Patient website', 'I maintain public information about specialists, services and appointments.'],
-  ['Search & discovery', 'I work on website SEO, AI-search visibility and the hospital’s Google Business Profile.'],
-  ['Event IT', 'I manage IT infrastructure for hospital and partner events and produce digital campaign materials.'],
+  ['Patient website', 'I maintained public information about specialists, services and appointments.'],
+  ['Search & discovery', 'I worked on website SEO, AI-search visibility and the hospital’s Google Business Profile.'],
+  ['Event IT', 'I managed IT infrastructure for hospital and partner events and produced digital campaign materials.'],
 ] as const;
 
 const OPERATING_PANELS = [
@@ -316,7 +316,7 @@ export default function PortfolioExperienceSOTD() {
         </svg>
         <ol>
           <li><small>Academic work · AVS</small><h3>From learning to shipping</h3><p>While studying IT, I built websites for three colleges. At AVS Engineering College I built a PHP/MySQL CMS. At Sakthi Kailash, students could look up semester results on their phones.</p><a href="#work">Explore the college builds ↗</a></li>
-          <li><small>November 2025 · Valli</small><h3>Inside hospital operations</h3><p>As a software technician, I built a task management app and performance tracking software for a team of 80+. My work also spans the hospital website, search visibility and event IT.</p><a href="#health">Explore the hospital work ↗</a></li>
+          <li><small>November 2025 · Valli</small><h3>Inside hospital operations</h3><p>During my part-time role, I built a staff PWA for 15+ marketing team members and a Next.js event platform that processed 2,000+ paid registrations. I also supported the hospital website, search visibility and event IT.</p><a href="#health">Explore the hospital work ↗</a></li>
           <li><small>2026 · Hash Prime</small><h3>From landing page to operations</h3><p>I designed the public site and built the Next.js and MongoDB application behind it, including two-factor authentication and admin workflows for verification and support.</p><a href="#hash">Explore the product build ↗</a></li>
         </ol>
       </section>
@@ -368,11 +368,12 @@ export default function PortfolioExperienceSOTD() {
 
 
       <section className="edition-health" id="health" aria-labelledby="health-title">
-        <p className="edition-health__role">Software Technician · {valliExperience.period}</p>
+        <p className="edition-health__role">{valliExperience.role} · {valliExperience.period}</p>
         <h2 id="health-title" data-sotd-kinetic><KineticLine>Valli</KineticLine><KineticLine>Hospital</KineticLine></h2>
+        <p className="edition-health__role">Separate paid on-call support continues.</p>
         <div className="edition-health__impact">
-          <strong>80+</strong>
-          <p>Employees supported by the staff task management and performance tracking software I built.</p>
+          <strong>15+</strong>
+          <p>Marketing staff supported by the progressive web app I built.</p>
         </div>
         <div className="edition-health__detail" data-sotd-reveal>
           <a href="https://www.vallihospital.in/" target="_blank" rel="noreferrer" aria-label="Open the Valli Hospital website">

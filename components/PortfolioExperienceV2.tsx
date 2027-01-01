@@ -319,7 +319,7 @@ export default function PortfolioExperienceV2() {
       <section className="v2-about" id="about">
         <div className="v2-about-copy" data-v2-reveal><h2>Builder by instinct.<br /><em>Operator by experience.</em></h2><p>I&apos;m a B.Tech IT student who learned in production—moving between engineering, healthcare operations, search visibility, automation and visual communication.</p></div>
         <div className="v2-about-grid">
-          <div className="v2-education" data-v2-reveal><span>Currently</span><h3>B.Tech · Information Technology</h3><p>AVS Engineering College · 2023—2027</p><strong>8.55 CGPA</strong></div>
+          <div className="v2-education" data-v2-reveal><span>Currently</span><h3>B.Tech · Information Technology</h3><p>AVS Engineering College · 2023—2027</p><strong>8.40 CGPA</strong></div>
           <div className="v2-recognition">
             {RECOGNITION.map(([rank, title, year]) => <div data-v2-reveal key={title}><strong>{rank}</strong><p>{title}</p><span>{year}</span></div>)}
           </div>

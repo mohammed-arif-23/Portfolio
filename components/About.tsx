@@ -91,7 +91,7 @@ export default function About() {
               Based in Salem, Tamil Nadu. Full stack developer with 3+ years building and maintaining production web platforms — the kind that can't go down.
             </p>
             <p>
-              I work across the entire stack: from database schema design and API architecture to custom WebGL shaders and pixel-perfect UI. Currently a Software Technician at Valli Super Speciality Hospital where I keep critical patient management systems running 24/7.
+              I work across the entire stack: from database schema design and API architecture to custom WebGL shaders and pixel-perfect UI. Previously Digital Operations & Systems Manager (part-time) at Valli Super Speciality Hospital; I now provide separate paid on-call support.
             </p>
             <p>
               I'm particularly interested in the intersection of engineering rigor and visual craft — systems that are both technically sound and genuinely beautiful to use.

@@ -653,7 +653,7 @@ export default function PortfolioExperienceV3() {
             <span>Currently</span>
             <h3>B.Tech<br />Information Technology</h3>
             <p>AVS Engineering College · 2023—2027</p>
-            <strong>8.55 CGPA</strong>
+            <strong>8.40 CGPA</strong>
           </article>
 
           <div className="v3-recognition-list">

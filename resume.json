@@ -115,7 +115,7 @@
                     "visible": true,
                     "institution": "AVS ENGINEERING COLLEGE, SALEM",
                     "studyType": "",
-                    "area": "B.Tech IT : 8.55 CGPA : 2023-2027",
+                    "area": "B.Tech IT : 8.40 CGPA : 2023-2027",
                     "score": "",
                     "date": "",
                     "summary": "",
@@ -129,7 +129,7 @@
                     "visible": true,
                     "institution": "ST. PAUL'S HSS, Salem",
                     "studyType": "",
-                    "area": "12th Standard : 86.4% : 2023",
+                    "area": "12th Standard : 87.7% : 2023",
                     "score": "",
                     "date": "",
                     "summary": "",
@@ -164,10 +164,10 @@
                 {
                     "id": "vallihospital-parttime",
                     "visible": true,
-                    "name": "Part-Time Full Stack Developer & Automation Support",
+                    "name": "Digital Operations & Systems Manager (Part-time)",
                     "location": "Valli Super Specialty Hospital, Salem",
-                    "date": "2024 - Present",
-                    "summary": "<ul><li><p>Working as a part-time developer supporting hospital web systems, automation, and internal tools.</p></li><li><p>Developing and maintaining applications using Next.js, Node.js, MongoDB with authentication, API routes, validation, and error handling.</p></li><li><p>Creating automation workflows using Zapier and AI tools integrating WhatsApp, Telegram, Instagram comments, and internal processes.</p></li><li><p>Performed practical data analysis to identify inefficiencies and help reduce operational expenses.</p></li><li><p>Modified and managed Zoho Creator applications used by hospital staff.</p></li><li><p>Managed hospital website content, LinkedIn page, and basic posters using Canva and AI tools.</p></li><li><p>Worked directly with doctors, receptionists, and staff to gather requirements and simplify workflows.</p></li><li><p>Handled ongoing maintenance, bug fixes, updates, and hybrid on-site/remote support.</p></li></ul>",
+                    "date": "Nov 2025 - Dec 2026",
+                    "summary": "<ul><li><p>Worked in a part-time role supporting hospital web systems, automation and internal tools; separate paid on-call support continues.</p></li><li><p>Developed and maintained applications using Next.js, Node.js, MongoDB with authentication, API routes, validation, and error handling.</p></li><li><p>Created automation workflows using Zapier and AI tools integrating WhatsApp, Telegram, Instagram comments, and internal processes.</p></li><li><p>Performed practical data analysis to identify inefficiencies and help reduce operational expenses.</p></li><li><p>Modified and managed Zoho Creator applications used by hospital staff.</p></li><li><p>Managed hospital website content, LinkedIn page, and basic posters using Canva and AI tools.</p></li><li><p>Worked directly with doctors, receptionists, and staff to gather requirements and simplify workflows.</p></li><li><p>Handled ongoing maintenance, bug fixes, updates, and hybrid on-site/remote support.</p></li></ul>",
                     "url": {
                         "label": "",
                         "href": ""

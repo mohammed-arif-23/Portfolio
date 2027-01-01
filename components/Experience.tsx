@@ -8,8 +8,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ROLES = [
   {
-    period: '2024 — Present',
-    title: 'Software Technician',
+    period: 'Nov 2025 — Dec 2026',
+    title: 'Digital Operations & Systems Manager (Part-time)',
     company: 'Valli Super Speciality Hospital',
     location: 'Salem, TN',
     description: 'Sole engineer keeping critical hospital software, hardware, and patient management systems running 24/7 across a live medical facility. Zero downtime is not optional.',

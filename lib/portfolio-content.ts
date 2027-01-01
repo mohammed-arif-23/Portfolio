@@ -189,14 +189,14 @@ export const institutionalProject = {
 export const valliExperience = {
   employer: 'Valli Super Specialty Hospital',
   location: 'Salem',
-  role: 'Software Technician - Healthcare IT & Digital Systems',
-  period: 'Nov 2025 - Present',
+  role: 'Digital Operations & Systems Manager (Part-time)',
+  period: 'Nov 2025 - Dec 2026',
   highlights: [
     'Managed and optimized hospital software, hardware, and internal data workflows while supporting medical and administrative teams.',
-    'Built a task management PWA and performance tracking software for 80+ employees.',
-    'Maintain the public website and Google Business Profile, including search and AI-search visibility.',
-    'Produce posters, digital campaign artwork and AI-generated videos for hospital communications.',
-    'Manage IT infrastructure for hospital and partner events, alongside day-to-day support for medical and administrative teams.',
+    'Built a MERN marketing PWA for 15+ staff and an event platform that processed 2,000+ paid registrations.',
+    'Maintained the public website and Google Business Profile, including search and AI-search visibility.',
+    'Produced posters, digital campaign artwork and AI-generated videos for hospital communications.',
+    'Managed IT infrastructure for hospital and partner events, alongside day-to-day support for medical and administrative teams.',
   ],
   visual: {
     status: 'available',
@@ -295,13 +295,13 @@ export const education = [
   {
     institution: 'AVS Engineering College, Salem',
     qualification: 'B.Tech Information Technology',
-    result: 'CGPA: 8.55',
+    result: 'CGPA: 8.40',
     period: '2023 - 2027',
   },
   {
     institution: "St. Paul's HSS, Salem",
     qualification: '12th Standard',
-    result: '86.4%',
+    result: '87.7%',
     period: '2023',
   },
 ] as const satisfies readonly EducationEntry[];
