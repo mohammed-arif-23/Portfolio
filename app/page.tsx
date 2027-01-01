@@ -1,5 +1,5 @@
-import PortfolioEditorial from '@/components/PortfolioEditorial';
+import PortfolioTuccio from '@/components/PortfolioTuccio';
 
 export default function Home() {
-  return <PortfolioEditorial />;
+  return <PortfolioTuccio />;
 }

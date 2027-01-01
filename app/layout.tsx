@@ -9,7 +9,7 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
-import "./portfolio-editorial.css";
+import "./portfolio-tuccio.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export const viewport: Viewport = {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | T Mohammed Arif",
   },
   description:
-    "T Mohammed Arif is a full-stack developer building digital products, healthcare systems, institutional websites, AI tools and production workflows.",
+    "T Mohammed Arif is a full-stack developer building digital products, AI experiences, healthcare guidance and production web systems.",
   keywords: [
     "T Mohammed Arif",
     "Full Stack Developer",
@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     "React Developer",
     "TypeScript Developer",
     "Node.js Developer",
+    "AI Applications",
     "Portfolio",
     "Salem",
   ],
@@ -43,14 +44,23 @@ export const metadata: Metadata = {
     url: "https://arif.zone.id/",
     title: "T Mohammed Arif — Full-Stack Developer",
     description:
-      "Digital products, production systems and thoughtful interfaces by T Mohammed Arif.",
+      "Digital products, AI experiences and real-world systems by T Mohammed Arif.",
     siteName: "Arif",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "T Mohammed Arif — Full-Stack Developer",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "T Mohammed Arif — Full-Stack Developer",
     description:
-      "Digital products, production systems and thoughtful interfaces by T Mohammed Arif.",
+      "Digital products, AI experiences and real-world systems by T Mohammed Arif.",
+    images: ["/og.png"],
   },
   robots: {
     index: true,
