@@ -258,7 +258,7 @@ export default function PortfolioTuccio() {
       .to(wipe, { yPercent: -105, duration: .82, ease: 'expo.inOut' })
       .to(page, { autoAlpha: 1, duration: .42, ease: 'power2.out' }, '-=.38');
 
-    return () => loaderTimeline.kill();
+    return () => { loaderTimeline.kill(); };
   }, []);
 
   useEffect(() => {
