@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -9,66 +8,216 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-type ProjectKind = 'maruthuva' | 'tutovyn';
-
-type Project = {
-  id: string;
+type WorkLink = { label: string; href: string };
+type FeaturedWork = {
   number: string;
   title: string;
   category: string;
-  role: string;
   summary: string;
-  brief: string;
-  build: string;
-  stack: string[];
-  status: string;
+  details: string[];
+  links: WorkLink[];
+  mark: string;
+};
+type ArchiveWork = {
+  number: string;
+  title: string;
+  category: string;
+  summary: string;
   href: string;
-  kind: ProjectKind;
-  footnote: string;
 };
 
-const PROJECTS: Project[] = [
+const FEATURED_WORK: FeaturedWork[] = [
   {
-    id: 'maruthuva',
     number: '01',
-    title: 'Maruthuva Vazhikati',
-    category: 'TAMIL + ENGLISH / PATIENT GUIDANCE',
-    role: 'Product direction / Web development',
-    summary: 'A hometown guide connecting patients, facilitators and healthcare services.',
-    brief: 'Finding the right specialist, diagnostic service or follow-up should not feel like navigating a maze—especially when a patient is already under pressure.',
-    build: 'A Tamil and English healthcare-guidance experience organised around specialties, diagnostics, medical travel, elder care, patient follow-ups and a facilitator partner programme.',
-    stack: ['Next.js', 'TypeScript', 'Responsive UI', 'Healthcare workflows'],
-    status: 'In development',
-    href: 'https://github.com/msmohanaaravindh-ops/maruthuva-vazhikati',
-    kind: 'maruthuva',
-    footnote: 'PRODUCT DIRECTION / NEXT.JS',
+    title: 'College websites',
+    category: 'INSTITUTIONAL WEB / PHP + MYSQL',
+    summary: 'Three college platforms built around the people who publish, study and enquire.',
+    details: [
+      'AVS Engineering College — a PHP/MySQL headless CMS with REST APIs for the public website.',
+      'Sakthi Kailash Women’s College — a mobile-first PHP results portal using JSON, registration number and date of birth, with symposium registration and coordinator access.',
+      'AVS College of Arts & Science — a responsive Omalur campus website with an admissions enquiry experience.',
+    ],
+    links: [
+      { label: 'AVS Engineering College', href: 'https://www.avsenggcollege.ac.in/' },
+      { label: 'Sakthi Kailash Women’s College', href: 'https://sakthikailashcollege.ac.in/' },
+      { label: 'AVS College of Arts & Science', href: 'https://www.avscollegeomalur.edu.in/' },
+    ],
+    mark: '03',
   },
   {
-    id: 'tutovyn',
     number: '02',
-    title: 'Tutovyn',
-    category: 'AI CLASSROOM / MULTI-AGENT LEARNING',
-    role: 'Product concept / Full-stack build',
-    summary: 'An AI-powered classroom platform with multi-agents, voice doubts, auto lessons and quizzes.',
-    brief: 'A learner needs more than a chatbot. They need a lesson that moves, a place to ask a question without breaking the flow, and a way to see whether the idea actually landed.',
-    build: 'A multi-agent classroom with an AI teacher, assistant and classmates; voice and text doubts; lesson and presentation generation; interactive simulations; and quizzes that surface gaps in understanding.',
-    stack: ['Next.js', 'TypeScript', 'OpenMAIC', 'AI agents'],
-    status: 'Product build',
-    href: 'https://github.com/mohammed-arif-23/edusphere-ai',
-    kind: 'tutovyn',
-    footnote: 'FORMERLY EDUSPHERE AI / BUILT ON OPENMAIC',
+    title: 'Valli Super Speciality Hospital',
+    category: 'HEALTHCARE / PRODUCT ENGINEERING',
+    summary: 'Software, public web and event systems built inside a working hospital environment.',
+    details: [
+      'A Next.js event-registration platform that processed 2,000+ paid registrations across three events, with server-side Razorpay verification and automated confirmation emails.',
+      'A MERN marketing PWA used by 15+ staff, alongside task-management and performance tools for hospital teams.',
+      'Hospital website maintenance, search visibility, event IT, campaign assets and day-to-day digital operations.',
+    ],
+    links: [
+      { label: 'Valli Hospital website', href: 'https://www.vallihospital.in/' },
+    ],
+    mark: 'V',
+  },
+  {
+    number: '03',
+    title: 'HashPrime',
+    category: 'FULL-STACK PRODUCT / DIGITAL OPERATIONS',
+    summary: 'A connected brand, public website, application and internal operating system.',
+    details: [
+      'Designed the public website and built the product experience with Next.js, MongoDB and Tailwind CSS.',
+      'Implemented time-based two-factor authentication and admin workflows for identity review, deposit verification and support tickets.',
+      'Handled CMS workflows, domain and SSL configuration, launch work and technical SEO audits.',
+    ],
+    links: [
+      { label: 'HashPrime website', href: 'https://www.hashprime.in/' },
+      { label: 'Business experience', href: 'https://www.hashprime.in/hash-prime-groups' },
+      { label: 'Features', href: 'https://www.hashprime.in/features' },
+    ],
+    mark: 'H',
   },
 ];
 
-const TOOLS = [
-  { name: 'Next.js', src: '/images/logos/Next.js.svg' },
-  { name: 'React', src: '/images/logos/React.svg' },
-  { name: 'JavaScript', src: '/images/logos/JavaScript.svg' },
-  { name: 'TypeScript', src: '/images/logos/TypeScript.svg' },
-  { name: 'Python', src: '/images/logos/Python.svg' },
-  { name: 'PostgreSQL', src: '/images/logos/PostgreSQL.svg' },
-  { name: 'MongoDB', src: '/images/logos/MongoDB.svg' },
-  { name: 'Node.js', src: '/images/logos/Node.js.svg' },
+const ARCHIVE_WORK: ArchiveWork[] = [
+  {
+    number: '04',
+    title: '360° AVS Campus Tour',
+    category: 'IMMERSIVE WEB / PANORAMIC NAVIGATION',
+    summary: 'A campus tour built from connected panoramic photographs, a draggable viewer and scene hotspots.',
+    href: 'https://360-pano-avs.vercel.app/',
+  },
+  {
+    number: '05',
+    title: 'V8 Engine Digital Twin',
+    category: '3D / PHYSICS / TELEMETRY',
+    summary: 'An interactive vehicle simulator combining engine and car dynamics, real-time 3D, telemetry and analytics.',
+    href: 'https://github.com/mohammed-arif-23/digital-twin',
+  },
+  {
+    number: '06',
+    title: 'ScreenCoder',
+    category: 'AI / DESIGN TOOLING',
+    summary: 'Turns a paper sketch into an editable interface with a shared design document, inspector and live preview.',
+    href: 'https://github.com/mohammed-arif-23/screencoder',
+  },
+  {
+    number: '07',
+    title: 'Interview IQ',
+    category: 'AI / INTERVIEW PRACTICE',
+    summary: 'A practice studio for recording answers, correcting transcripts and comparing a first response with a retry.',
+    href: 'https://github.com/mohammed-arif-23/InterviewIQ',
+  },
+  {
+    number: '08',
+    title: 'LeanSphere',
+    category: 'AI / LEARNING MANAGEMENT',
+    summary: 'A full-stack learning platform with student and admin experiences, study assistance and learning workflows.',
+    href: 'https://github.com/mohammed-arif-23/leansphere-firebase',
+  },
+  {
+    number: '09',
+    title: 'Zero-Waste Packaging Recommender',
+    category: 'SUSTAINABILITY / RECOMMENDATION SYSTEM',
+    summary: 'Recommends packaging materials using product traits, fragility, cost and environmental-impact estimates.',
+    href: 'https://github.com/mohammed-arif-23/ai-zero-waste-management',
+  },
+  {
+    number: '10',
+    title: 'Certificate PWA',
+    category: 'PWA / DOCUMENT GENERATION',
+    summary: 'An installable certificate workflow with email verification, PDF generation and a feedback system.',
+    href: 'https://github.com/mohammed-arif-23/certificate-pwa',
+  },
+  {
+    number: '11',
+    title: 'Service Monitor',
+    category: 'DASHBOARD / OBSERVABILITY',
+    summary: 'A 30-day service-usage triage dashboard with a Node API, filters, data-quality checks and ECharts trends.',
+    href: 'https://service-monitor-xi.vercel.app/',
+  },
+  {
+    number: '12',
+    title: 'CinemaHub',
+    category: 'FULL-STACK / BOOKING PLATFORM',
+    summary: 'A movie discovery and ticket-booking application with showtimes, interactive seat selection and booking history.',
+    href: 'https://github.com/mohammed-arif-23/cinemahub',
+  },
+  {
+    number: '13',
+    title: 'ShopWeb',
+    category: 'E-COMMERCE / NEXT.JS',
+    summary: 'A responsive shopping application with Firebase authentication and a synchronised cart.',
+    href: 'https://github.com/mohammed-arif-23/shopping',
+  },
+  {
+    number: '14',
+    title: 'AI Movie Recommender',
+    category: 'MACHINE LEARNING / RECOMMENDATIONS',
+    summary: 'A Streamlit app that recommends films using genre similarity and release-year proximity.',
+    href: 'https://github.com/mohammed-arif-23/nm-movieapi',
+  },
+  {
+    number: '15',
+    title: 'Handwritten Digit Recognition',
+    category: 'COMPUTER VISION / PYTORCH',
+    summary: 'Separates multiple handwritten digits with OpenCV and classifies each crop using a CNN.',
+    href: 'https://github.com/mohammed-arif-23/multi-digit-handwritten-number-predictor',
+  },
+  {
+    number: '16',
+    title: 'Healthcare campaigns & Python automation',
+    category: 'CREATIVE PRODUCTION / AUTOMATION',
+    summary: 'Conference identities, registration creatives, session layouts, print assets, CSV-driven email and image-text workflows.',
+    href: 'https://www.vallihospital.in/',
+  },
+  {
+    number: '17',
+    title: 'No-Due Generator',
+    category: 'COLLEGE UTILITY / WEB APP',
+    summary: 'A focused college utility build.',
+    href: 'https://no-due-generator-app.vercel.app/',
+  },
+  {
+    number: '18',
+    title: 'Maruthuva Vazhikati',
+    category: 'HEALTHCARE / BILINGUAL GUIDANCE',
+    summary: 'Tamil and English patient guidance for specialties, diagnostics, medical travel, elder care and follow-ups, with a facilitator partner programme.',
+    href: 'https://github.com/msmohanaaravindh-ops/maruthuva-vazhikati',
+  },
+  {
+    number: '19',
+    title: 'Tutovyn',
+    category: 'AI CLASSROOM / MULTI-AGENT LEARNING',
+    summary: 'An AI classroom with teacher, assistant and classmates, voice doubts, generated lessons, simulations and quizzes.',
+    href: 'https://github.com/mohammed-arif-23/edusphere-ai',
+  },
+];
+
+const CAPABILITIES = [
+  {
+    title: 'Frontend',
+    items: 'Next.js · React · TypeScript · JavaScript · HTML · CSS · Tailwind',
+  },
+  {
+    title: 'Backend & APIs',
+    items: 'Node.js · REST APIs · Authentication · Validation · Payment verification · Webhooks',
+  },
+  {
+    title: 'Data',
+    items: 'MongoDB · PostgreSQL · MySQL · Firebase · Supabase',
+  },
+  {
+    title: 'AI & automation',
+    items: 'Python · AI integrations · Agent workflows · OCR · CSV automation · Model evaluation',
+  },
+  {
+    title: 'Production',
+    items: 'Git · Vercel · Domain & SSL · SEO · GEO · Performance · Monitoring',
+  },
+  {
+    title: 'Product & visual systems',
+    items: 'Information architecture · Responsive design · Interaction design · Campaign production',
+  },
 ];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -83,187 +232,150 @@ function LogoMark() {
   return <span className="tuccio-logo">Arif<span>.</span></span>;
 }
 
-function MaruthuvaArtwork() {
+function FeaturedProject({ project }: { project: FeaturedWork }) {
   return (
-    <svg viewBox="0 0 760 500" className="tuccio-project-art" role="img" aria-label="Maruthuva Vazhikati healthcare guidance website displayed on a laptop">
-      <defs>
-        <linearGradient id="maruthuva-screen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f8f7f0" />
-          <stop offset="1" stopColor="#dce9dc" />
-        </linearGradient>
-      </defs>
-      <rect x="60" y="42" width="640" height="390" rx="10" fill="#c6d1c4" stroke="#171614" strokeWidth="2" />
-      <rect x="78" y="60" width="604" height="350" rx="4" fill="url(#maruthuva-screen)" />
-      <rect x="78" y="60" width="604" height="42" fill="#fbfaf5" />
-      <text x="104" y="87" fill="#1b4535" fontSize="16" fontFamily="Georgia,serif">மருத்துவ வழிகாட்டி</text>
-      <text x="500" y="86" fill="#344b3c" fontSize="9" letterSpacing="1.2">HOME  SERVICES  HELP</text>
-      <text x="110" y="155" fill="#1b4535" fontSize="31" fontFamily="Georgia,serif">Your hometown guide</text>
-      <text x="110" y="193" fill="#1b4535" fontSize="31" fontFamily="Georgia,serif">to your medical journey.</text>
-      <text x="112" y="225" fill="#526557" fontSize="13">உங்கள் ஊரின் மருத்துவ வழிகாட்டி.</text>
-      <rect x="112" y="258" width="154" height="38" rx="19" fill="#276b4c" />
-      <text x="189" y="282" textAnchor="middle" fill="#fff" fontSize="11">Find guidance ↗</text>
-      <circle cx="550" cy="235" r="94" fill="#d6e4d1" />
-      <path d="M493 310c5-51 22-83 57-83s52 32 57 83" fill="#719d7c" />
-      <circle cx="550" cy="194" r="35" fill="#c88f69" />
-      <path d="M516 190c4-38 67-50 74 0-12-10-20-13-38-11-15 1-25 7-36 11" fill="#273f32" />
-      <path d="M584 310c4-37 17-60 43-60s38 23 42 60" fill="#d6a16d" />
-      <circle cx="626" cy="222" r="25" fill="#b77e5d" />
-      <path d="M601 220c5-27 47-34 53 0-14-8-28-8-53 0" fill="#283f32" />
-      <path d="M36 433h690l-78 43H110z" fill="#b9c3b7" stroke="#171614" strokeWidth="2" />
-      <path d="M304 440h152l-20 20H325z" fill="#8c998e" />
-      <circle cx="380" cy="51" r="3" fill="#171614" />
-    </svg>
-  );
-}
-
-function TutovynArtwork() {
-  return (
-    <svg viewBox="0 0 760 500" className="tuccio-project-art" role="img" aria-label="Tutovyn AI classroom interface displayed on a laptop">
-      <defs>
-        <linearGradient id="tutovyn-screen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#201238" />
-          <stop offset=".56" stopColor="#56309b" />
-          <stop offset="1" stopColor="#a36de2" />
-        </linearGradient>
-        <linearGradient id="tutovyn-wave" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8d5cf6" stopOpacity=".1" />
-          <stop offset=".5" stopColor="#e0c5ff" stopOpacity=".85" />
-          <stop offset="1" stopColor="#7d5af2" stopOpacity=".1" />
-        </linearGradient>
-      </defs>
-      <rect x="60" y="42" width="640" height="390" rx="10" fill="#d4c9df" stroke="#171614" strokeWidth="2" />
-      <rect x="78" y="60" width="604" height="350" rx="4" fill="url(#tutovyn-screen)" />
-      <circle cx="380" cy="215" r="144" fill="#9a6cf2" opacity=".13" />
-      <path d="M78 278c92-88 157 42 250-18s146-112 354-20v170H78z" fill="#5c3a9c" opacity=".85" />
-      <path d="M78 311c112-74 163 40 278-5s164-75 326-25" fill="none" stroke="url(#tutovyn-wave)" strokeWidth="3" />
-      <path d="M78 336c112-74 163 40 278-5s164-75 326-25" fill="none" stroke="#d9baff" strokeWidth="1.3" opacity=".65" />
-      <path d="M78 360c112-74 163 40 278-5s164-75 326-25" fill="none" stroke="#d9baff" strokeWidth="1" opacity=".35" />
-      <text x="112" y="111" fill="#f6f0ff" fontSize="19" fontFamily="Georgia,serif">Tutovyn.</text>
-      <text x="112" y="150" fill="#d7c8f5" fontSize="10" letterSpacing="3">YOUR AI CLASSROOM</text>
-      <text x="380" y="230" fill="#fffaf1" textAnchor="middle" fontSize="54" fontFamily="Georgia,serif">Learn together.</text>
-      <text x="380" y="260" fill="#e4d7f8" textAnchor="middle" fontSize="12" letterSpacing="2">TEACHER / ASSISTANT / CLASSMATES</text>
-      <rect x="270" y="295" width="220" height="42" rx="21" fill="#f3efe6" opacity=".95" />
-      <text x="380" y="321" fill="#241a37" textAnchor="middle" fontSize="12" fontWeight="600">Enter the classroom ↗</text>
-      <path d="M36 433h690l-78 43H110z" fill="#b8b1bd" stroke="#171614" strokeWidth="2" />
-      <path d="M304 440h152l-20 20H325z" fill="#8e8792" />
-      <circle cx="380" cy="51" r="3" fill="#171614" />
-    </svg>
-  );
-}
-
-function ProjectArtwork({ kind }: { kind: ProjectKind }) {
-  return kind === 'maruthuva' ? <MaruthuvaArtwork /> : <TutovynArtwork />;
-}
-
-function ProjectSection({ project }: { project: Project }) {
-  return (
-    <section className={'tuccio-project tuccio-project--' + project.kind} id={project.id} aria-labelledby={project.id + '-title'}>
-      <div className="tuccio-project__top">
-        <span>{project.number} / PROJECT</span>
-        <span>{project.category}</span>
+    <article className="tuccio-featured-work tuccio-reveal">
+      <div className="tuccio-featured-work__index">
+        <span>{project.number}</span>
+        <span>SELECTED WORK</span>
       </div>
-      <div className="tuccio-project__main">
-        <div className="tuccio-project__copy">
-          <p className="tuccio-project__role">{project.category}</p>
-          <h2 id={project.id + '-title'}>
-            {project.kind === 'maruthuva' ? <>Maruthuva<br /><em>Vazhikati.</em></> : <>Tutovyn<span>.</span></>}
-          </h2>
-          <p className="tuccio-project__lead">{project.summary}</p>
-          <p className="tuccio-project__body">{project.build}</p>
-          <div className="tuccio-project__tags">
-            {project.stack.map((tag) => <span key={tag}>{tag}</span>)}
+      <div className="tuccio-featured-work__body">
+        <div className="tuccio-featured-work__copy">
+          <p className="tuccio-kicker">{project.category}</p>
+          <h3>{project.title}<span>.</span></h3>
+          <p className="tuccio-featured-work__summary">{project.summary}</p>
+          <ul>
+            {project.details.map((detail) => <li key={detail}>{detail}</li>)}
+          </ul>
+          <div className="tuccio-featured-work__links">
+            {project.links.map((link) => (
+              <a href={link.href} key={link.href} target="_blank" rel="noreferrer">
+                {link.label}<Arrow diagonal />
+              </a>
+            ))}
           </div>
-          <a href={project.href} target="_blank" rel="noreferrer" className="tuccio-text-link">Explore the source <Arrow diagonal /></a>
         </div>
-        <div className="tuccio-project__visual">
-          <ProjectArtwork kind={project.kind} />
+        <div className="tuccio-featured-work__mark" aria-hidden="true">
+          <span>{project.mark}</span>
+          <svg viewBox="0 0 240 240">
+            <circle cx="120" cy="120" r="93" />
+            <circle cx="120" cy="120" r="67" />
+            <path d="M28 120h184M120 28v184M55 55l130 130M185 55 55 185" />
+          </svg>
         </div>
       </div>
-      <div className="tuccio-project__details">
-        <div><span>THE BRIEF</span><p>{project.brief}</p></div>
-        <div><span>WHAT I BUILT</span><p>{project.build}</p></div>
-        <div><span>ROLE / STACK</span><p>{project.role}<br />{project.stack.join(' · ')}</p></div>
-      </div>
-      <div className="tuccio-project__foot">
-        <span>PROJECT / {project.number}</span>
-        <span>{project.footnote}</span>
-      </div>
-    </section>
+    </article>
+  );
+}
+
+function ArchiveRow({ project }: { project: ArchiveWork }) {
+  return (
+    <a className="tuccio-archive-row" href={project.href} target="_blank" rel="noreferrer">
+      <span className="tuccio-archive-row__number">{project.number}</span>
+      <span className="tuccio-archive-row__name">{project.title}</span>
+      <span className="tuccio-archive-row__category">{project.category}</span>
+      <span className="tuccio-archive-row__summary">{project.summary}</span>
+      <Arrow diagonal />
+    </a>
   );
 }
 
 export default function PortfolioTuccio() {
   const rootRef = useRef<HTMLElement>(null);
   const loaderRef = useRef<HTMLDivElement>(null);
-  const wipeRef = useRef<HTMLDivElement>(null);
   const loaderWordRef = useRef<HTMLSpanElement>(null);
   const loaderCountRef = useRef<HTMLSpanElement>(null);
-  const loaderDotRef = useRef<HTMLElement>(null);
   const loaderBarRef = useRef<HTMLSpanElement>(null);
+  const wipeRef = useRef<HTMLDivElement>(null);
+  const wipeCircleRef = useRef<HTMLSpanElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const root = rootRef.current;
     const loader = loaderRef.current;
-    const wipe = wipeRef.current;
     const word = loaderWordRef.current;
     const count = loaderCountRef.current;
-    const dot = loaderDotRef.current;
     const bar = loaderBarRef.current;
-    const page = root?.querySelector<HTMLElement>('.tuccio-page');
+    const wipe = wipeRef.current;
+    const circle = wipeCircleRef.current;
 
-    if (!root || !loader || !wipe || !word || !count || !dot || !bar || !page) return undefined;
+    if (!root || !loader || !word || !count || !bar || !wipe || !circle) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
-      loader.style.display = 'none';
-      wipe.style.display = 'none';
-      page.style.visibility = 'visible';
-      page.style.opacity = '1';
-      return undefined;
+    let alreadySeen = false;
+    try {
+      alreadySeen = window.sessionStorage.getItem('arif-portfolio-intro') === 'seen';
+    } catch {
+      alreadySeen = false;
     }
 
-    gsap.set(page, { autoAlpha: 0 });
-    gsap.set(wipe, { autoAlpha: 0, yPercent: 0 });
+    const skipIntro = () => {
+      loader.style.display = 'none';
+      wipe.style.display = 'none';
+    };
+
+    if (reducedMotion || alreadySeen || window.location.hash || window.scrollY > 40) {
+      skipIntro();
+      return;
+    }
+
+    let cancelled = false;
+    let timeline: gsap.core.Timeline | undefined;
+
+    gsap.set(wipe, { autoAlpha: 0 });
+    gsap.set(circle, { scale: 0.02, transformOrigin: '50% 50%' });
     gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
-    gsap.set(dot, { autoAlpha: 0, y: 8 });
-    word.textContent = 'A';
+    gsap.set(word, { yPercent: 115, autoAlpha: 0, filter: 'blur(12px)' });
 
     const setProgress = (value: number) => {
       count.textContent = String(value).padStart(2, '0') + '%';
     };
 
-    const loaderTimeline = gsap.timeline({
-      onComplete: () => {
-        loader.style.display = 'none';
-        gsap.set(page, { clearProps: 'visibility,opacity,transform' });
-        wipe.style.display = 'none';
-        ScrollTrigger.refresh();
-      },
+    const ready = Promise.race([
+      document.fonts.ready.then(() => undefined),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 500)),
+    ]);
+
+    ready.then(() => {
+      if (cancelled) return;
+
+      timeline = gsap.timeline({
+        onComplete: () => {
+          loader.style.display = 'none';
+          wipe.style.display = 'none';
+          try {
+            window.sessionStorage.setItem('arif-portfolio-intro', 'seen');
+          } catch {
+            // The page remains usable when storage is unavailable.
+          }
+          ScrollTrigger.refresh();
+        },
+      });
+
+      timeline
+        .call(() => setProgress(32), [], 0)
+        .to(bar, { scaleX: 0.32, duration: 0.24, ease: 'power2.out' }, 0)
+        .to(word, { yPercent: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.72, ease: 'expo.out' }, 0.02)
+        .call(() => setProgress(68), [], 0.35)
+        .to(bar, { scaleX: 0.68, duration: 0.24, ease: 'power2.inOut' }, 0.35)
+        .call(() => setProgress(100), [], 0.72)
+        .to(bar, { scaleX: 1, duration: 0.22, ease: 'power2.inOut' }, 0.72)
+        .to(loader, { yPercent: -105, duration: 0.62, ease: 'expo.inOut' }, 0.9)
+        .to(wipe, { autoAlpha: 1, duration: 0.01 }, 0.88)
+        .to(circle, { scale: 4, duration: 0.82, ease: 'expo.inOut' }, 1.02)
+        .to(wipe, { autoAlpha: 0, duration: 0.01 }, 1.86);
     });
 
-    loaderTimeline
-      .call(() => setProgress(12), [], 0)
-      .to(bar, { scaleX: .12, duration: .22, ease: 'power2.out' }, 0)
-      .call(() => { word.textContent = 'AR'; setProgress(38); })
-      .to(bar, { scaleX: .38, duration: .28, ease: 'power2.out' }, '+=.12')
-      .call(() => { word.textContent = 'ARIF'; setProgress(76); })
-      .to(bar, { scaleX: .76, duration: .34, ease: 'power2.out' }, '+=.1')
-      .call(() => { setProgress(100); })
-      .to(dot, { autoAlpha: 1, y: 0, duration: .18, ease: 'power2.out' }, '<')
-      .to(bar, { scaleX: 1, duration: .22, ease: 'power2.out' }, '<')
-      .to(loader, { yPercent: -105, duration: .72, ease: 'expo.inOut' }, '+=.18')
-      .set(wipe, { autoAlpha: 1 })
-      .to(wipe, { yPercent: -105, duration: .82, ease: 'expo.inOut' })
-      .to(page, { autoAlpha: 1, duration: .42, ease: 'power2.out' }, '-=.38');
-
-    return () => { loaderTimeline.kill(); };
+    return () => {
+      cancelled = true;
+      timeline?.kill();
+    };
   }, []);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return undefined;
+    if (!root) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const context = gsap.context(() => {
@@ -272,48 +384,35 @@ export default function PortfolioTuccio() {
         return;
       }
 
-      gsap.fromTo('.tuccio-hero__eyebrow, .tuccio-hero__title-line, .tuccio-hero__summary, .tuccio-hero__meta', {
-        y: 30,
-        opacity: 0,
-        filter: 'blur(6px)',
-      }, {
-        y: 0,
-        opacity: 1,
-        filter: 'blur(0px)',
-        duration: .9,
-        stagger: .09,
-        ease: 'power3.out',
-        delay: 2.45,
-      });
-
-      gsap.fromTo('.tuccio-hero__portrait', { y: 40, opacity: 0, scale: .97 }, {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 1.15,
-        ease: 'power3.out',
-        delay: 2.55,
-      });
-
       gsap.utils.toArray<HTMLElement>('.tuccio-reveal', root).forEach((element) => {
-        gsap.fromTo(element, { y: 34, opacity: 0 }, {
+        gsap.fromTo(element, {
+          y: 34,
+          autoAlpha: 0,
+          filter: 'blur(5px)',
+        }, {
           y: 0,
-          opacity: 1,
-          duration: .85,
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          duration: 0.9,
           ease: 'power3.out',
-          scrollTrigger: { trigger: element, start: 'top 86%', once: true },
+          scrollTrigger: {
+            trigger: element,
+            start: 'top 88%',
+            once: true,
+          },
         });
       });
 
-      gsap.utils.toArray<HTMLElement>('.tuccio-project__visual', root).forEach((visual) => {
-        gsap.fromTo(visual, { y: 34, opacity: 0, scale: .975 }, {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: visual, start: 'top 88%', once: true },
-        });
+      gsap.fromTo('.tuccio-hero__title-line', {
+        yPercent: 110,
+        autoAlpha: 0,
+      }, {
+        yPercent: 0,
+        autoAlpha: 1,
+        duration: 1.1,
+        stagger: 0.1,
+        ease: 'expo.out',
+        delay: 0.12,
       });
     }, root);
 
@@ -322,39 +421,58 @@ export default function PortfolioTuccio() {
       const visible = entries
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveSection((visible.target as HTMLElement).dataset.navSection || 'home');
-    }, { rootMargin: '-34% 0px -56% 0px', threshold: [.1, .25, .45, .65] });
+      if (visible) setActiveSection(visible.target.getAttribute('data-nav-section') || 'home');
+    }, { rootMargin: '-34% 0px -56% 0px', threshold: [0.1, 0.25, 0.45, 0.65] });
 
     sections.forEach((section) => observer.observe(section));
+
     return () => {
       context.revert();
       observer.disconnect();
     };
   }, []);
 
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <main className="tuccio-root" id="main-content" ref={rootRef}>
-      <noscript><style>{'.tuccio-loader{display:none!important}.tuccio-page{visibility:visible!important;opacity:1!important}'}</style></noscript>
+      <noscript>
+        <style>{'.tuccio-loader,.tuccio-name-wipe{display:none!important}.tuccio-page{visibility:visible!important;opacity:1!important}'}</style>
+      </noscript>
 
       <div className="tuccio-loader" ref={loaderRef} role="status" aria-live="polite">
-        <div className="tuccio-loader__top"><span>PORTFOLIO / LOADING</span><span>HOME ↗</span></div>
+        <div className="tuccio-loader__top">
+          <span>T MOHAMMED ARIF</span>
+          <span>LOADING EXPERIENCE</span>
+        </div>
         <div className="tuccio-loader__center">
-          <span className="tuccio-loader__word"><span ref={loaderWordRef}>A</span><i className="tuccio-loader__dot" ref={loaderDotRef}>.</i></span>
+          <span className="tuccio-loader__word" ref={loaderWordRef}>Arif<span>.</span></span>
         </div>
         <div className="tuccio-loader__bottom">
           <div className="tuccio-loader__track"><span ref={loaderBarRef} /></div>
-          <span className="tuccio-loader__count" ref={loaderCountRef}>12%</span>
-          <span className="tuccio-loader__note">T MOHAMMED ARIF</span>
+          <span className="tuccio-loader__count" ref={loaderCountRef}>00%</span>
+          <span className="tuccio-loader__note">PORTFOLIO / 2027</span>
         </div>
       </div>
 
-      <div className="tuccio-name-wipe" ref={wipeRef} aria-hidden="true"><span>Arif<i>.</i></span></div>
+      <div className="tuccio-name-wipe" ref={wipeRef} aria-hidden="true">
+        <span className="tuccio-name-wipe__word">Arif<span>.</span></span>
+        <span className="tuccio-name-wipe__circle" ref={wipeCircleRef} />
+      </div>
 
       <div className="tuccio-page">
         <header className="tuccio-nav">
-          <a href="#home" className="tuccio-nav__brand" onClick={closeMenu} aria-label="Arif home"><LogoMark /></a>
+          <a href="#home" className="tuccio-nav__brand" onClick={closeMenu} aria-label="Arif home">
+            <LogoMark />
+          </a>
           <nav className={menuOpen ? 'tuccio-nav__links tuccio-nav__links--open' : 'tuccio-nav__links'} aria-label="Main navigation">
             <a href="#home" data-active={activeSection === 'home'} onClick={closeMenu}>Home</a>
             <a href="#work" data-active={activeSection === 'work'} onClick={closeMenu}>Work</a>
@@ -362,7 +480,13 @@ export default function PortfolioTuccio() {
             <a href="#contact" data-active={activeSection === 'contact'} onClick={closeMenu}>Contact</a>
           </nav>
           <a href="#contact" className="tuccio-nav__cta">Let&apos;s talk <Arrow diagonal /></a>
-          <button className="tuccio-nav__menu" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          <button
+            className="tuccio-nav__menu"
+            type="button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
             <span /><span />
           </button>
         </header>
@@ -370,39 +494,41 @@ export default function PortfolioTuccio() {
         <section className="tuccio-hero" id="home" data-nav-section="home" aria-labelledby="tuccio-hero-title">
           <div className="tuccio-hero__topline">
             <p className="tuccio-kicker"><span className="tuccio-square" /> FULL-STACK DEVELOPER</p>
-            <span>01 / 05</span>
+            <span>SALEM, INDIA / 2027</span>
           </div>
           <div className="tuccio-hero__grid">
             <div className="tuccio-hero__copy">
               <p className="tuccio-hero__eyebrow">T. MOHAMMED ARIF</p>
               <h1 className="tuccio-hero__title" id="tuccio-hero-title">
-                <span className="tuccio-hero__title-line">Full-Stack</span>
-                <span className="tuccio-hero__title-line tuccio-hero__title-line--highlight">Developer.</span>
+                <span className="tuccio-hero__title-line">Building</span>
+                <span className="tuccio-hero__title-line tuccio-hero__title-line--highlight">useful products.</span>
               </h1>
-              <p className="tuccio-hero__summary">I build real-world products, AI experiences and scalable web applications.</p>
+              <p className="tuccio-hero__summary">I build real-world software, AI experiences and digital systems — from the first interface to the details that make them work after launch.</p>
               <div className="tuccio-hero__meta">
-                <span>SALEM, INDIA</span>
+                <span>FULL-STACK DEVELOPMENT</span>
                 <span className="tuccio-hero__meta-dot">•</span>
                 <span>OPEN FOR OPPORTUNITIES</span>
               </div>
-            </div>
-            <div className="tuccio-hero__portrait">
-              <span className="tuccio-hero__portrait-disc" aria-hidden="true" />
-              <Image src="/images/arif-transparent.webp" alt="T Mohammed Arif" width={900} height={900} priority className="tuccio-hero__portrait-image" />
             </div>
           </div>
           <div className="tuccio-hero__bottom"><span>SCROLL TO EXPLORE</span><span>↓</span></div>
         </section>
 
-        <section className="tuccio-intro" aria-labelledby="tuccio-intro-title">
-          <div className="tuccio-intro__eyebrow"><span className="tuccio-square" /> 02 / INTRO / WHO I AM</div>
+        <section className="tuccio-intro tuccio-reveal" aria-labelledby="tuccio-intro-title">
+          <div className="tuccio-intro__eyebrow"><span className="tuccio-square" /> 02 / THE APPROACH</div>
           <div className="tuccio-intro__grid">
             <h2 id="tuccio-intro-title">Everything I build<br />starts from a<br /><em>real problem.</em></h2>
             <div className="tuccio-intro__copy">
-              <p>I&apos;m a developer who loves turning ideas into useful, people-centred products using modern web, AI and automation.</p>
-              <p>My work moves from the first interface to the API, the data and the operational details that make a product useful after launch.</p>
-              <a href="#work" className="tuccio-text-link">Explore selected work <Arrow /></a>
+              <p>I work across interface design, application logic, APIs, data and deployment. The goal is not just to make a screen look finished — it is to make the product useful to the people relying on it.</p>
+              <p>My strongest work comes from real environments: college websites, hospital operations, product systems and tools that solve repeated problems.</p>
+              <a href="#work" className="tuccio-text-link">Explore the work <Arrow /></a>
             </div>
+          </div>
+        </section>
+
+        <section className="tuccio-text-rail" aria-label="Build learn iterate">
+          <div className="tuccio-text-rail__track">
+            <span>BUILD WITH INTENT</span><i>✳</i><span>LEARN BY SHIPPING</span><i>✳</i><span>MAKE IT USEFUL</span><i>✳</i><span>BUILD WITH INTENT</span><i>✳</i><span>LEARN BY SHIPPING</span><i>✳</i><span>MAKE IT USEFUL</span><i>✳</i>
           </div>
         </section>
 
@@ -410,58 +536,52 @@ export default function PortfolioTuccio() {
           <div className="tuccio-work-index__head tuccio-reveal">
             <div>
               <p className="tuccio-kicker"><span className="tuccio-square" /> 03 / SELECTED WORK</p>
-              <h2 id="tuccio-work-title">Products,<br />experiments &amp;<br /><em>real-world work.</em></h2>
+              <h2 id="tuccio-work-title">Built for<br />real <em>people.</em></h2>
             </div>
             <div className="tuccio-work-index__side">
-              <p>A selection of projects I&apos;ve built across AI, healthcare and everyday software.</p>
-              <span>02 FEATURED PROJECTS <Arrow /></span>
+              <p>First, the work with real users. Then the products, experiments and systems built along the way.</p>
+              <span>19 PROJECTS / SELECTED ARCHIVE <Arrow /></span>
             </div>
           </div>
-          <div className="tuccio-project-list">
-            {PROJECTS.map((project) => (
-              <a className="tuccio-project-row" href={'#' + project.id} key={project.id}>
-                <span className="tuccio-project-row__number">{project.number}</span>
-                <span className="tuccio-project-row__name"><b>{project.title}</b><small>{project.category}</small></span>
-                <span className="tuccio-project-row__status">{project.status}</span>
-                <Arrow diagonal />
-              </a>
-            ))}
+
+          <div className="tuccio-featured-list">
+            {FEATURED_WORK.map((project) => <FeaturedProject project={project} key={project.number} />)}
           </div>
-          <div className="tuccio-work-index__foot"><span>01 — 02 / FEATURED PROJECTS</span><span>BUILT WITH INTENT / DESIGNED FOR USE</span></div>
+
+          <div className="tuccio-archive">
+            <div className="tuccio-archive__heading">
+              <p className="tuccio-kicker"><span className="tuccio-square" /> THE REST / PROJECT ARCHIVE</p>
+              <span>04 — 19</span>
+            </div>
+            <div className="tuccio-archive__list">
+              {ARCHIVE_WORK.map((project) => <ArchiveRow project={project} key={project.number} />)}
+            </div>
+          </div>
+          <div className="tuccio-work-index__foot"><span>01 — 19 / BUILDS & EXPERIMENTS</span><span>TUTOVYN / FINAL FEATURE</span></div>
         </section>
-
-        <ProjectSection project={PROJECTS[0]} />
-
-        <section className="tuccio-project-chapter" aria-label="Tutovyn project chapter">
-          <span className="tuccio-project-chapter__eyebrow">PROJECT / 02</span>
-          <h2>Tutovyn<span>.</span></h2>
-          <span className="tuccio-project-chapter__caption">AI CLASSROOM PLATFORM</span>
-        </section>
-
-        <ProjectSection project={PROJECTS[1]} />
 
         <section className="tuccio-experience" id="experience" aria-labelledby="tuccio-experience-title">
           <div className="tuccio-experience__head tuccio-reveal">
             <div>
-              <p className="tuccio-kicker"><span className="tuccio-square" /> 07 / EXPERIENCE &amp; WORK</p>
-              <h2 id="tuccio-experience-title">Experience<span>.</span></h2>
+              <p className="tuccio-kicker"><span className="tuccio-square" /> 04 / EXPERIENCE</p>
+              <h2 id="tuccio-experience-title">Work that<br /><em>stays live.</em></h2>
             </div>
-            <p>Real-world development, product building and the responsibility of keeping digital systems useful after launch.</p>
+            <p>Real-world development means owning the work after deployment: updates, support, reliability, content and the people using the system.</p>
           </div>
           <div className="tuccio-experience__timeline">
             <article className="tuccio-experience__row">
               <span className="tuccio-experience__marker" aria-hidden="true" />
               <div className="tuccio-experience__role">
                 <h3>Valli Super Speciality Hospital</h3>
-                <p>Developer &amp; Digital Operations</p>
+                <p>Software Technician / Digital Operations</p>
               </div>
-              <div className="tuccio-experience__meta"><strong>1 Year (Employment)</strong><span>Salem / Hybrid</span></div>
+              <div className="tuccio-experience__meta"><strong>1 year</strong><span>Salem / Hybrid</span></div>
             </article>
             <article className="tuccio-experience__row">
               <span className="tuccio-experience__marker" aria-hidden="true" />
               <div className="tuccio-experience__role">
                 <h3>Video Editor</h3>
-                <p>Content Production &amp; Editing</p>
+                <p>Content production & editing</p>
               </div>
               <div className="tuccio-experience__meta"><strong>Freelance</strong><span>Independent projects</span></div>
             </article>
@@ -470,55 +590,56 @@ export default function PortfolioTuccio() {
 
         <section className="tuccio-capabilities" id="capabilities" aria-labelledby="tuccio-capabilities-title">
           <div className="tuccio-capabilities__head tuccio-reveal">
-            <p className="tuccio-kicker"><span className="tuccio-square" /> 08 / SKILLS</p>
-            <h2 id="tuccio-capabilities-title">Skills &amp;<br /><em>Tools.</em></h2>
+            <p className="tuccio-kicker"><span className="tuccio-square" /> 05 / CAPABILITIES</p>
+            <h2 id="tuccio-capabilities-title">Tools are<br /><em>the medium.</em></h2>
           </div>
-          <div className="tuccio-tool-grid">
-            {TOOLS.map((tool) => (
-              <div className="tuccio-tool-tile" key={tool.name}>
-                <Image src={tool.src} alt="" width={52} height={52} />
-                <b>{tool.name}</b>
-              </div>
+          <div className="tuccio-capabilities__list">
+            {CAPABILITIES.map((capability, index) => (
+              <article className="tuccio-capability" key={capability.title}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <div><h3>{capability.title}</h3><p>{capability.items}</p></div>
+              </article>
             ))}
           </div>
         </section>
 
         <section className="tuccio-about" id="about" data-nav-section="about" aria-labelledby="tuccio-about-title">
           <div className="tuccio-about__heading tuccio-reveal">
-            <p className="tuccio-kicker"><span className="tuccio-square" /> 09 / ABOUT / MORE</p>
-            <h2 id="tuccio-about-title">A bit<br /><em>about me.</em></h2>
+            <p className="tuccio-kicker"><span className="tuccio-square" /> 06 / ABOUT</p>
+            <h2 id="tuccio-about-title">Developer.<br />Builder.<br /><em>Learner.</em></h2>
           </div>
           <div className="tuccio-about__copy">
-            <p className="tuccio-about__lead">B.Tech (IT) student (2027) with real-world development experience, product building, and a strong interest in AI, healthcare tech and solving practical problems.</p>
-            <p>I enjoy taking a product from the first idea through interface design, application logic, APIs, deployment and the details that make it useful to real people.</p>
-            <a href="/t-mohammed-arif.pdf" target="_blank" rel="noreferrer" className="tuccio-about__resume">Read more <Arrow diagonal /></a>
+            <p className="tuccio-about__lead">I&apos;m T. Mohammed Arif, a B.Tech Information Technology student graduating in 2027, based in Salem, India.</p>
+            <p>I started building with JavaScript and kept learning by shipping projects, reading documentation, debugging real systems and working with people who depend on the software.</p>
+            <p>My interests sit where full-stack development, AI, healthcare technology and thoughtful interface design meet.</p>
+            <a href="/t-mohammed-arif.pdf" target="_blank" rel="noreferrer" className="tuccio-about__resume">Read my résumé <Arrow diagonal /></a>
           </div>
         </section>
 
         <section className="tuccio-stats" aria-label="Portfolio highlights">
-          <div><strong>10<span>+</span></strong><p>Projects built</p></div>
+          <div><strong>15<span>+</span></strong><p>Builds & experiments</p></div>
           <div><strong>1 <em>Yr</em></strong><p>Professional experience</p></div>
           <div><strong>8.4</strong><p>CGPA / B.Tech IT</p></div>
         </section>
 
         <section className="tuccio-contact" id="contact" data-nav-section="contact" aria-labelledby="tuccio-contact-title">
           <div className="tuccio-contact__copy">
-            <p className="tuccio-kicker"><span className="tuccio-square" /> 11 / CONTACT / CTA</p>
-            <h2 id="tuccio-contact-title">Let&apos;s build<br />something<br /><em>together.</em></h2>
-            <p>I&apos;m open to internships, full-time roles and interesting collaborations.</p>
-            <a href="mailto:mohammedarif2303@gmail.com" className="tuccio-contact__cta">Get in touch <Arrow diagonal /></a>
+            <p className="tuccio-kicker"><span className="tuccio-square" /> 07 / GET IN TOUCH</p>
+            <h2 id="tuccio-contact-title">Let&apos;s build<br />something<br /><em>useful.</em></h2>
+            <p>Open to software engineering roles, internships and thoughtful collaborations.</p>
+            <a href="mailto:mohammedarif2303@gmail.com" className="tuccio-contact__cta">Send an email <Arrow diagonal /></a>
           </div>
           <div className="tuccio-contact__links">
             <a href="mailto:mohammedarif2303@gmail.com"><span>EMAIL</span><b>mohammedarif2303@gmail.com</b><Arrow diagonal /></a>
             <a href="https://github.com/mohammed-arif-23" target="_blank" rel="noreferrer"><span>GITHUB</span><b>mohammed-arif-23</b><Arrow diagonal /></a>
-            <a href="https://linkedin.com/in/mohammedarif2303" target="_blank" rel="noreferrer"><span>LINKEDIN</span><b>/in/mohammedarif</b><Arrow diagonal /></a>
+            <a href="https://linkedin.com/in/mohammedarif2303" target="_blank" rel="noreferrer"><span>LINKEDIN</span><b>/in/mohammedarif2303</b><Arrow diagonal /></a>
           </div>
         </section>
 
         <footer className="tuccio-footer">
           <a href="#home" className="tuccio-footer__brand"><LogoMark /><span>FULL-STACK DEVELOPER / SALEM, INDIA</span></a>
           <nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-          <div className="tuccio-footer__bottom"><span>© 2027 T MOHAMMED ARIF</span><a href="#home">BACK TO TOP ↑</a><span>MADE WITH INTENT</span></div>
+          <div className="tuccio-footer__bottom"><span>© 2027 T MOHAMMED ARIF</span><a href="#home">BACK TO TOP ↑</a><span>BUILT WITH INTENT</span></div>
         </footer>
       </div>
     </main>
