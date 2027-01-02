@@ -12,6 +12,7 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./portfolio-work.css";
 import "./portfolio-signal.css";
 import "./portfolio-workbench.css";
+import "./portfolio-field.css";
 import SmoothScroll from "@/components/SmoothScroll";
 
 export const viewport: Viewport = {

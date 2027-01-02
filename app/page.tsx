@@ -1,5 +1,5 @@
-import PortfolioWorkbench from '@/components/PortfolioWorkbench';
+import PortfolioField from '@/components/PortfolioField';
 
 export default function Home() {
-  return <PortfolioWorkbench />;
+  return <PortfolioField />;
 }
