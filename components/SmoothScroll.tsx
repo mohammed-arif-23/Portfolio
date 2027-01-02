@@ -79,7 +79,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
         syncTouch: false,
         wheelMultiplier: useNativeScroll ? 1 : 0.9,
         touchMultiplier: 1,
-        anchors: useNativeScroll ? false : { offset: -72 },
+        anchors: false,
       }}
     >
       <LenisTickerSync useNativeScroll={useNativeScroll} />
