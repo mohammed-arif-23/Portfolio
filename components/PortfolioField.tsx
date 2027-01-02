@@ -101,7 +101,7 @@ export default function PortfolioField() {
         </details>
       </header>
       <main id="main-content">
-        <noscript><style>{'.work-sequence{display:none}.work-storyboard{display:block}.work-storyboard .work-case{min-height:0}.work-case__mobile-cover{display:block}'}</style></noscript>
+        <noscript><style>{'.field-hero{height:auto}.field-screen{position:relative}.work-sequence{display:none}.work-storyboard{display:block}.work-storyboard .work-case{min-height:0}.work-case__mobile-cover{display:block}'}</style></noscript>
         <FieldHero />
 
         <section className="work-studies" id="work" aria-labelledby="work-heading">

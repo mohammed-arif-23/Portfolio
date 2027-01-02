@@ -25,10 +25,13 @@ html, body { background: #0b1430; scrollbar-color: #a96b66 #101b36; }
 .portfolio-field .signal-nav__menu nav a { border-color: #dec3b94d; }
 .portfolio-field :focus-visible { outline-color: #ce7958; }
 
-.field-hero { position: relative; background: var(--field-dark); color: var(--field-ivory); }
-.field-hero[data-motion="true"] { height: 201svh; }
+.field-hero { --field-run: 201svh; position: relative; background: var(--field-dark); color: var(--field-ivory); }
 .field-screen { position: relative; height: 100svh; min-height: 35rem; overflow: clip; isolation: isolate; }
-[data-motion="true"] .field-screen { position: sticky; top: 0; }
+/* Reserve the scroll distance in the initial HTML so fragment links land correctly before hydration. */
+@media (prefers-reduced-motion: no-preference) {
+  .field-hero { height: var(--field-run); }
+  .field-screen { position: sticky; top: 0; }
+}
 .field-artwork, .field-shade, .field-vignette, .field-sprites { position: absolute; inset: 0; pointer-events: none; }
 .field-artwork { transform-origin: 70% 66%; z-index: -4; }
 .field-artwork img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 65%; }
@@ -193,7 +196,7 @@ html, body { background: #0b1430; scrollbar-color: #a96b66 #101b36; }
   opacity: .24;
 }
 @media (max-width: 720px) {
-  .field-hero[data-motion="true"] { height: 171svh; }
+  .field-hero { --field-run: 171svh; }
   .field-screen { min-height: 32rem; }
   .portfolio-field .signal-nav { min-height: 4rem; margin-bottom: -4rem; }
   .field-artwork img { object-position: 64% 59%; }
