@@ -1,5 +1,5 @@
-import PortfolioSignal from '@/components/PortfolioSignal';
+import PortfolioWorkbench from '@/components/PortfolioWorkbench';
 
 export default function Home() {
-  return <PortfolioSignal />;
+  return <PortfolioWorkbench />;
 }
