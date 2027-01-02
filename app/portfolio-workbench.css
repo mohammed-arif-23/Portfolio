@@ -60,7 +60,7 @@ html, body { background: #f3f1eb; scrollbar-color: #6568c6 #f3f1eb; }
   letter-spacing: -.053em;
   margin: clamp(1.25rem,3vh,2.7rem) 0 clamp(1rem,3.4vh,2.4rem);
 }
-.desk-hero h1 > span { display: block; overflow: clip; padding: 0 .05em .095em; margin-inline: -.05em; }
+.desk-hero h1 > span { display: block; overflow: clip; padding: 0 .035em .095em; }
 .desk-hero h1 [data-boot-line] { display: block; }
 .desk-hero h1 em { font: italic 400 1.08em/.9 var(--tuccio-serif); letter-spacing: -.045em; color: var(--desk-blue); }
 .desk-cta {
